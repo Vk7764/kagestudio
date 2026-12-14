@@ -12,39 +12,41 @@ import {
   Check,
   Sparkles,
   RotateCcw,
-  Play,
-  Pause
+  Activity,
+  Disc,
+  Zap
 } from 'lucide-react';
 
 /**
  * ============================================================================
- * KAGESTUDIO — EDITORIAL THEMES & VISUAL MODES CONFIGURATION
- * Inspired by Teenage Engineering, Dia Studio, and Swiss Brutalist Motion
+ * KAGESTUDIO — EDITORIAL PALETTES, MODES, PHYSICS & ELECTRONIC GROOVES
  * ============================================================================
  */
 const EDITORIAL_THEMES = [
   {
     id: 'obsidian-crimson',
-    name: 'Obsidian & Crimson',
+    name: 'Obsidian Crimson',
     bg: '#050505',
-    surface: '#0E0E0E',
+    surface: '#0D0D0D',
     fg: '#F4F4F0',
-    muted: 'rgba(244, 244, 240, 0.54)',
+    muted: 'rgba(244, 244, 240, 0.56)',
     hairline: 'rgba(244, 244, 240, 0.16)',
     accent: '#DC2626',
+    accentGlow: 'rgba(220, 38, 38, 0.35)',
     accentContrast: '#F4F4F0',
     swatch: ['#050505', '#F4F4F0', '#DC2626'],
     inverted: false
   },
   {
-    id: 'swiss-paper',
-    name: 'Swiss Paper & Vermilion',
+    id: 'swiss-vermilion',
+    name: 'Swiss Vermilion',
     bg: '#F2F0E8',
     surface: '#E6E3D8',
     fg: '#0A0A0A',
-    muted: 'rgba(10, 10, 10, 0.56)',
+    muted: 'rgba(10, 10, 10, 0.58)',
     hairline: 'rgba(10, 10, 10, 0.18)',
     accent: '#E11D48',
+    accentGlow: 'rgba(225, 29, 72, 0.28)',
     accentContrast: '#F2F0E8',
     swatch: ['#F2F0E8', '#0A0A0A', '#E11D48'],
     inverted: true
@@ -55,24 +57,26 @@ const EDITORIAL_THEMES = [
     bg: '#070807',
     surface: '#111311',
     fg: '#E5E7EB',
-    muted: 'rgba(229, 231, 235, 0.54)',
+    muted: 'rgba(229, 231, 235, 0.56)',
     hairline: 'rgba(229, 231, 235, 0.16)',
     accent: '#CCFF00',
+    accentGlow: 'rgba(204, 255, 0, 0.32)',
     accentContrast: '#070807',
     swatch: ['#070807', '#E5E7EB', '#CCFF00'],
     inverted: false
   },
   {
-    id: 'monochrome-silver',
-    name: 'Monochrome Silver',
-    bg: '#000000',
-    surface: '#0D0D0F',
+    id: 'chrome-monochrome',
+    name: 'Chrome Monochrome',
+    bg: '#030304',
+    surface: '#0E0F12',
     fg: '#FFFFFF',
-    muted: 'rgba(255, 255, 255, 0.52)',
+    muted: 'rgba(255, 255, 255, 0.55)',
     hairline: 'rgba(255, 255, 255, 0.18)',
-    accent: '#52525B',
-    accentContrast: '#FFFFFF',
-    swatch: ['#000000', '#FFFFFF', '#52525B'],
+    accent: '#D4D4D8',
+    accentGlow: 'rgba(212, 212, 216, 0.30)',
+    accentContrast: '#050505',
+    swatch: ['#030304', '#FFFFFF', '#D4D4D8'],
     inverted: false
   }
 ];
@@ -81,7 +85,73 @@ const VISUAL_MODES = [
   { id: 'kinetic-type', label: 'Kinetic Type Warp', code: '01' },
   { id: 'halftone-matrix', label: 'Halftone Matrix', code: '02' },
   { id: 'brutalist-grid', label: 'Brutalist Grid', code: '03' },
-  { id: 'oscilloscope', label: 'Oscilloscope', code: '04' }
+  { id: 'oscilloscope-3d', label: '3D Oscilloscope', code: '04' },
+  { id: 'particle-vortex', label: 'Particle Vortex', code: '05' }
+];
+
+const PHYSICS_PRESETS = [
+  { id: 'wave-ripple', label: 'Wave Ripple' },
+  { id: 'magnetic-repel', label: 'Magnetic Repel' },
+  { id: 'glitch-slice', label: 'Glitch Slice' },
+  { id: 'vortex', label: 'Vortex' }
+];
+
+const SYNTH_GROOVES = [
+  {
+    id: 'berlin-techno',
+    name: 'Berlin Dark Techno',
+    kickSteps: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    // Rolling 16th minor bassline (A1, A1, C2, G1, A1, E2, D2, C2)
+    bassNotes: [55, 55, 65.41, 49.0, 55, 82.41, 73.42, 65.41, 55, 55, 65.41, 49.0, 55, 73.42, 65.41, 49.0],
+    bassGates: [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1],
+    hatSteps: [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 2],
+    synthChords: {
+      0: [110, 130.81, 164.81], // Am
+      6: [98.0, 130.81, 146.83], // G/C
+      10: [110, 130.81, 196.0], // Am7
+      14: [87.31, 130.81, 164.81] // Fmaj7
+    }
+  },
+  {
+    id: 'acid-303',
+    name: 'Acid 303 Hypnosis',
+    kickSteps: [1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0], // 2 = snare/clap layer
+    bassNotes: [55, 110, 55, 65.41, 82.41, 55, 98.0, 110, 55, 65.41, 130.81, 55, 73.42, 82.41, 110, 98.0],
+    bassGates: [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1],
+    hatSteps: [1, 0, 2, 0, 1, 0, 2, 1, 1, 0, 2, 0, 1, 1, 2, 1],
+    synthChords: {
+      2: [220, 261.63],
+      8: [196.0, 246.94],
+      12: [174.61, 220]
+    }
+  },
+  {
+    id: 'industrial-break',
+    name: 'Industrial Breakbeat',
+    kickSteps: [1, 0, 0, 1, 2, 0, 1, 0, 0, 0, 1, 0, 2, 0, 1, 2],
+    bassNotes: [41.2, 41.2, 0, 41.2, 49.0, 0, 55.0, 41.2, 41.2, 0, 61.74, 55.0, 49.0, 0, 41.2, 36.71],
+    bassGates: [1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1],
+    hatSteps: [1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 2, 2, 2],
+    synthChords: {
+      0: [82.41, 123.47, 155.56],
+      6: [82.41, 116.54, 146.83],
+      11: [98.0, 146.83, 174.61]
+    }
+  },
+  {
+    id: 'deep-ambient',
+    name: 'Deep Ambient Pulse',
+    kickSteps: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    bassNotes: [55, 0, 0, 0, 55, 0, 0, 65.41, 49.0, 0, 0, 0, 43.65, 0, 0, 49.0],
+    bassGates: [1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1],
+    hatSteps: [0, 0, 1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0, 1, 0, 2],
+    synthChords: {
+      0: [110, 130.81, 164.81, 196.0, 246.94], // Am9
+      4: [130.81, 164.81, 196.0, 246.94],
+      8: [87.31, 130.81, 164.81, 196.0, 220], // Fmaj9
+      12: [98.0, 123.47, 146.83, 196.0] // G6
+    }
+  }
 ];
 
 const FONT_STACKS = {
@@ -100,10 +170,11 @@ function createFilmGrainPattern(size = 256) {
   offscreen.width = size;
   offscreen.height = size;
   const ctx = offscreen.getContext('2d');
+  if (!ctx) return null;
+
   const imgData = ctx.createImageData(size, size);
   const data = imgData.data;
 
-  // Deterministic PRNG for organic silver-halide grain clumping
   let seed = 9021042;
   const nextRand = () => {
     seed = (seed * 16807) % 2147483647;
@@ -137,7 +208,36 @@ function createFilmGrainPattern(size = 256) {
 
 /**
  * ============================================================================
- * TYPOGRAPHY & GEOMETRIC HELPER FUNCTIONS
+ * 900+ PARTICLE VORTEX INITIALIZER (3D ATTRACTOR FIELD)
+ * ============================================================================
+ */
+function createVortexParticles(count = 940) {
+  const particles = [];
+  const glyphs = ['+', '×', '▪', '/', '0', '1', '▲', '—'];
+  for (let i = 0; i < count; i++) {
+    const u = (i + 0.5) / count;
+    const angle = i * 2.399963229728653; // Golden angle distribution
+    const radius = 0.12 + Math.pow(u, 0.72) * 1.15;
+    const z = 0.25 + ((i * 0.61803398875) % 1) * 2.6;
+    particles.push({
+      angle,
+      baseRadius: radius,
+      z,
+      baseZ: z,
+      speed: (0.28 + (i % 7) * 0.065) * (i % 2 === 0 ? 1 : -0.75),
+      size: 1.5 + (i % 5) * 0.7,
+      kind: i % 11 === 0 ? 'glyph' : i % 4 === 0 ? 'shard' : 'pixel',
+      glyph: glyphs[i % glyphs.length],
+      isAccent: i % 9 === 0,
+      phase: (i * 0.37) % (Math.PI * 2)
+    });
+  }
+  return particles;
+}
+
+/**
+ * ============================================================================
+ * TYPOGRAPHY & SHOCKWAVE GEOMETRY HELPERS
  * ============================================================================
  */
 function drawTrackedText(ctx, text, x, y, tracking = 0, align = 'center', strokeOnly = false) {
@@ -168,8 +268,8 @@ function drawTrackedText(ctx, text, x, y, tracking = 0, align = 'center', stroke
   ctx.textAlign = prevAlign;
 }
 
-function fitFontToWidth(ctx, text, maxWidth, baseSize, minSize = 18, weight = '900') {
-  let size = baseSize;
+function fitFontToWidth(ctx, text, maxWidth, baseSize, minSize = 16, weight = '900') {
+  let size = Math.max(minSize, baseSize);
   while (size > minSize) {
     ctx.font = `${weight} ${size}px ${FONT_STACKS.display}`;
     if (ctx.measureText(text).width <= maxWidth) break;
@@ -178,9 +278,6 @@ function fitFontToWidth(ctx, text, maxWidth, baseSize, minSize = 18, weight = '9
   return size;
 }
 
-/**
- * Computes combined ripple impulse at point (px, py) from active click shockwaves
- */
 function sampleShockwaves(ripples, px, py, now, maxRadius) {
   let radialDisplacement = 0;
   let accentHighlight = 0;
@@ -190,11 +287,11 @@ function sampleShockwaves(ripples, px, py, now, maxRadius) {
     const age = now - r.birth;
     if (age < 0 || age > 1.8) continue;
     const waveRadius = age * maxRadius * 0.72;
-    const bandWidth = maxRadius * 0.14;
+    const bandWidth = Math.max(24, maxRadius * 0.14);
     const dist = Math.hypot(px - r.x, py - r.y);
     const delta = Math.abs(dist - waveRadius);
     if (delta < bandWidth) {
-      const envelope = (1 - delta / bandWidth) * Math.pow(1 - age / 1.8, 1.4) * r.strength;
+      const envelope = (1 - delta / bandWidth) * Math.pow(1 - age / 1.8, 1.35) * r.strength;
       radialDisplacement += envelope;
       accentHighlight = Math.max(accentHighlight, envelope);
     }
@@ -205,37 +302,42 @@ function sampleShockwaves(ripples, px, py, now, maxRadius) {
 
 /**
  * ============================================================================
- * MODE 1: KINETIC TYPE WARP (SPRING-PHYSICS GLYPHS & CHROMATIC SHEAR)
+ * MODE 01: KINETIC TYPE WARP (4 MOTION PHYSICS PRESETS + CHROMATIC SHEAR)
  * ============================================================================
  */
-function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
-  const { headline, subLabel, warpIntensity } = config;
-  const { time, mx, my, vx, vy, isHovering, ripples, glyphSprings } = physics;
-  const warpNorm = warpIntensity / 100;
-  const pad = Math.min(w, h) * 0.055;
+function renderKineticTypeWarp(ctx, w, h, config, theme, physics, energy) {
+  const { headline, subLabel, warpIntensity, physicsPreset, bpm } = config;
+  const { time, effX, effY, vx, vy, ripples, glyphSprings } = physics;
+  const warpNorm = warpIntensity / 100; // 0.0 .. 1.5
+  const pad = Math.min(w, h) * 0.05;
 
-  // Architectural outer hairline frame & Swiss registration crosshairs
   ctx.save();
   ctx.strokeStyle = theme.hairline;
   ctx.lineWidth = 1;
   ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-  // Top editorial telemetry strip
+  // Top telemetry header
   ctx.fillStyle = theme.muted;
-  ctx.font = `700 ${Math.max(10, Math.round(Math.min(w, h) * 0.016))}px ${FONT_STACKS.mono}`;
-  drawTrackedText(ctx, 'KAGESTUDIO // TYPE PHYSICS', pad + 14, pad + 22, 2, 'left');
+  ctx.font = `700 ${Math.max(10, Math.round(Math.min(w, h) * 0.015))}px ${FONT_STACKS.mono}`;
   drawTrackedText(
     ctx,
-    `WARP ${Math.round(warpIntensity)}% • ${Math.round(config.bpm)} BPM`,
+    `KAGESTUDIO // ${physicsPreset.toUpperCase()}`,
+    pad + 14,
+    pad + 22,
+    2,
+    'left'
+  );
+  drawTrackedText(
+    ctx,
+    `WARP ${Math.round(warpIntensity)}% • ${Math.round(bpm)} BPM`,
     w - pad - 14,
     pad + 22,
     2,
     'right'
   );
 
-  // Build 5 monumental stacked kinetic typography rows
   const cleanHeadline = (headline || 'KAGE STUDIO').toUpperCase();
-  const cleanSub = (subLabel || 'OPTICAL KINETIC LAB // 02').toUpperCase();
+  const cleanSub = (subLabel || 'AUDIOVISUAL KINETIC LAB').toUpperCase();
   const rows = [
     { text: cleanHeadline, style: 'solid', scale: 1.0 },
     { text: cleanHeadline, style: 'outline', scale: 1.0 },
@@ -244,35 +346,60 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
     { text: cleanHeadline, style: 'outline', scale: 1.0 }
   ];
 
-  const stackTop = h * 0.16;
-  const stackBottom = h * 0.84;
+  const stackTop = h * 0.15;
+  const stackBottom = h * 0.85;
   const rowHeight = (stackBottom - stackTop) / rows.length;
   const baseFontSize = fitFontToWidth(
     ctx,
     cleanHeadline,
     w * 0.82,
     Math.round(rowHeight * 0.86),
-    24
+    20
   );
 
   const speedMag = Math.hypot(vx, vy);
-  const shearAmount = Math.max(-0.45, Math.min(0.45, (vx / Math.max(w, 400)) * 2.4 * warpNorm));
-  const chromaSplit = Math.min(26, (speedMag * 0.032 + audio.bass * 18) * (0.3 + warpNorm));
+  const shearAmount = Math.max(-0.48, Math.min(0.48, (vx / Math.max(w, 400)) * 2.3 * warpNorm));
+  const chromaSplit = Math.min(
+    30,
+    (speedMag * 0.03 + energy.bass * 20 + energy.treble * 10) * (0.25 + warpNorm * 0.85)
+  );
 
   rows.forEach((row, rIdx) => {
-    const centerY = stackTop + rowHeight * (rIdx + 0.5);
-    const wavePhase = time * (config.bpm / 60) * Math.PI + rIdx * 0.85;
-    const rowWaveX =
-      Math.sin(wavePhase) * (14 * warpNorm + audio.bass * 24) * (rIdx % 2 === 0 ? 1 : -1);
+    // Perspective Ribbon preset applies 3D depth scaling across stacked rows
+    const depthNorm = (rIdx + 1) / rows.length; // 0.2 .. 1.0
+    const zVal =
+      physicsPreset === 'vortex'
+        ? 0.55 + Math.abs(Math.sin(time * 1.4 + rIdx * 0.7)) * 0.85
+        : 1.0;
+    const safeZ = Math.max(0.2, zVal);
+    const perspScale =
+      physicsPreset === 'vortex' ? (0.68 + depthNorm * 0.42) / safeZ : 1.0;
 
-    // Optional solid accent banner strip on middle row
+    const centerY = stackTop + rowHeight * (rIdx + 0.5);
+    const wavePhase = time * (bpm / 60) * Math.PI + rIdx * 0.88;
+
+    let rowOffsetX =
+      Math.sin(wavePhase) *
+      (16 * warpNorm + energy.bass * 26) *
+      (rIdx % 2 === 0 ? 1 : -1);
+
+    // Glitch Slice preset adds sharp quantized horizontal slice jumps on beat transients
+    if (physicsPreset === 'glitch-slice') {
+      const sliceStep = Math.floor(time * (bpm / 15) + rIdx * 3.7);
+      const pseudoNoise = Math.sin(sliceStep * 19.19 + rIdx * 7.3);
+      if (Math.abs(pseudoNoise) > 0.55 - energy.bass * 0.35) {
+        rowOffsetX += pseudoNoise * 54 * warpNorm * (0.5 + energy.bass);
+      }
+    }
+
+    // Accent banner strip on center row
     if (row.style === 'accent-band') {
       const bandH = rowHeight * 0.82;
       ctx.fillStyle = theme.accent;
       ctx.fillRect(pad + 1, centerY - bandH / 2, w - (pad + 1) * 2, bandH);
     }
 
-    const fontSize = Math.round(baseFontSize * row.scale);
+    const fontSize = Math.max(14, Math.round(baseFontSize * row.scale * Math.min(1.35, perspScale)));
     ctx.font = `900 ${fontSize}px ${FONT_STACKS.display}`;
     const chars = row.text.split('');
     const tracking = Math.max(2, fontSize * 0.045);
@@ -280,7 +407,7 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
     const totalW =
       charWidths.reduce((acc, cw) => acc + cw, 0) + tracking * Math.max(0, chars.length - 1);
 
-    let cursorX = w * 0.5 - totalW / 2 + rowWaveX;
+    let cursorX = w * 0.5 - totalW / 2 + rowOffsetX;
 
     chars.forEach((ch, cIdx) => {
       const cw = charWidths[cIdx];
@@ -294,39 +421,57 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
         glyphSprings.set(springKey, sp);
       }
 
-      // Compute target displacement from mouse cursor repulsion + shockwaves
       let targetDx = 0;
       let targetDy = 0;
       const influenceRadius = Math.min(w, h) * (0.28 + warpNorm * 0.22);
+      const dxMouse = homeX - effX;
+      const dyMouse = homeY - effY;
+      const dist = Math.hypot(dxMouse, dyMouse);
 
-      if (isHovering && warpNorm > 0.01) {
-        const dxMouse = homeX - mx;
-        const dyMouse = homeY - my;
-        const dist = Math.hypot(dxMouse, dyMouse);
+      if (physicsPreset === 'wave-ripple') {
+        targetDy += Math.sin(time * 3.6 + cIdx * 0.55 + rIdx * 0.8) * (14 * warpNorm + energy.mid * 16);
         if (dist < influenceRadius && dist > 0.001) {
           const falloff = Math.pow(1 - dist / influenceRadius, 2);
-          const pushForce = falloff * (55 + warpNorm * 95);
-          targetDx += (dxMouse / dist) * pushForce + vx * falloff * 0.14;
-          targetDy += (dyMouse / dist) * pushForce * 0.65 + vy * falloff * 0.1;
+          targetDx += (dxMouse / dist) * falloff * (45 * warpNorm);
+          targetDy += (dyMouse / dist) * falloff * (32 * warpNorm);
         }
+      } else if (physicsPreset === 'magnetic-repel') {
+        if (dist < influenceRadius * 1.25 && dist > 0.001) {
+          const falloff = Math.pow(1 - dist / (influenceRadius * 1.25), 1.8);
+          const push = falloff * (78 + warpNorm * 105);
+          targetDx += (dxMouse / dist) * push + vx * falloff * 0.14;
+          targetDy += (dyMouse / dist) * push * 0.72 + vy * falloff * 0.1;
+        }
+      } else if (physicsPreset === 'glitch-slice') {
+        const glitchTick = Math.floor(time * 14 + cIdx * 1.7 + rIdx * 5.1);
+        const gVal = Math.cos(glitchTick * 12.9898);
+        if (gVal > 0.68) {
+          targetDx += Math.sin(glitchTick * 4.1) * 28 * warpNorm;
+          targetDy += (cIdx % 2 === 0 ? -1 : 1) * 10 * warpNorm * (0.4 + energy.treble);
+        }
+      } else if (physicsPreset === 'vortex') {
+        const relX = homeX - w * 0.5;
+        const relY = homeY - h * 0.5;
+        const ang = Math.atan2(relY, relX) + Math.sin(time * 1.8 + rIdx * 0.5) * 0.35 * warpNorm;
+        const rad = Math.hypot(relX, relY) * (1 + energy.bass * 0.16 * warpNorm);
+        targetDx += Math.cos(ang) * rad - relX;
+        targetDy += Math.sin(ang) * rad - relY;
       }
 
-      // Click shockwaves push glyphs outward radially
+      // Click shockwaves displace glyphs outward radially
       const shock = sampleShockwaves(ripples, homeX, homeY, time, Math.max(w, h));
       if (shock.radialDisplacement > 0.001) {
         const lastRipple = ripples[ripples.length - 1];
         if (lastRipple) {
           const ang = Math.atan2(homeY - lastRipple.y, homeX - lastRipple.x);
-          targetDx += Math.cos(ang) * shock.radialDisplacement * 48;
-          targetDy += Math.sin(ang) * shock.radialDisplacement * 36;
+          targetDx += Math.cos(ang) * shock.radialDisplacement * 52;
+          targetDy += Math.sin(ang) * shock.radialDisplacement * 38;
         }
       }
 
-      // Integrate critically-damped spring physics
-      const stiffness = 0.16;
-      const damping = 0.74;
-      sp.vx = (sp.vx + (targetDx - sp.dx) * stiffness) * damping;
-      sp.vy = (sp.vy + (targetDy - sp.dy) * stiffness) * damping;
+      // Critically-damped spring integration
+      sp.vx = (sp.vx + (targetDx - sp.dx) * 0.18) * 0.74;
+      sp.vy = (sp.vy + (targetDy - sp.dy) * 0.18) * 0.74;
       sp.dx += sp.vx;
       sp.dy += sp.vy;
 
@@ -336,16 +481,15 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
 
       ctx.save();
       ctx.translate(drawX, drawY);
-      // Kinetic horizontal shear driven by cursor velocity & local glyph spring velocity
       const localShear = shearAmount + (sp.vx / Math.max(fontSize, 24)) * 0.35;
       ctx.transform(1, 0, localShear, 1, 0, 0);
       ctx.textAlign = 'center';
 
-      // Chromatic split ghost pass when cursor moves fast, shockwave hits, or bass kicks
-      if (chromaSplit > 1.5 || glyphDisp > 4 || shock.accentHighlight > 0.1) {
+      // Theme-accent chromatic split ghost pass
+      if (chromaSplit > 1.2 || glyphDisp > 3.5 || shock.accentHighlight > 0.1) {
         const splitX = chromaSplit * 0.65 + sp.dx * 0.18;
         ctx.fillStyle = row.style === 'accent-band' ? theme.bg : theme.accent;
-        ctx.globalAlpha = 0.75;
+        ctx.globalAlpha = 0.78;
         ctx.fillText(ch, splitX, 0);
         ctx.globalAlpha = 1;
       }
@@ -367,8 +511,11 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
       cursorX += cw + tracking;
     });
 
-    // Subtle hairline separator between rows
-    if (rIdx < rows.length - 1 && row.style !== 'accent-band' && rows[rIdx + 1].style !== 'accent-band') {
+    if (
+      rIdx < rows.length - 1 &&
+      row.style !== 'accent-band' &&
+      rows[rIdx + 1].style !== 'accent-band'
+    ) {
       ctx.strokeStyle = theme.hairline;
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -378,17 +525,17 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
     }
   });
 
-  // Bottom brutalist sub-label & coordinate bar
+  // Bottom sub-label & coordinate bar
   ctx.fillStyle = theme.accent;
   ctx.fillRect(pad + 14, h - pad - 28, 8, 8);
   ctx.fillStyle = theme.fg;
-  ctx.font = `700 ${Math.max(11, Math.round(Math.min(w, h) * 0.018))}px ${FONT_STACKS.mono}`;
-  drawTrackedText(ctx, cleanSub, pad + 30, h - pad - 20, 2.5, 'left');
+  ctx.font = `700 ${Math.max(11, Math.round(Math.min(w, h) * 0.017))}px ${FONT_STACKS.mono}`;
+  drawTrackedText(ctx, cleanSub, pad + 30, h - pad - 20, 2.4, 'left');
 
   ctx.fillStyle = theme.muted;
   drawTrackedText(
     ctx,
-    `X:${Math.round(mx)} Y:${Math.round(my)}`,
+    `X:${Math.round(effX)} Y:${Math.round(effY)}`,
     w - pad - 14,
     h - pad - 20,
     2,
@@ -400,31 +547,30 @@ function renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio) {
 
 /**
  * ============================================================================
- * MODE 2: HALFTONE MATRIX (OPTICAL DOT-MATRIX, CROSSHAIRS & SHOCKWAVE FIELD)
+ * MODE 02: HALFTONE MATRIX (OPTICAL DOT-MATRIX, CROSSHAIRS & FFT FIELD)
  * ============================================================================
  */
-function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
-  const { headline, subLabel, warpIntensity } = config;
-  const { time, mx, my, isHovering, ripples } = physics;
+function renderHalftoneMatrix(ctx, w, h, config, theme, physics, energy) {
+  const { headline, subLabel, warpIntensity, bpm } = config;
+  const { time, effX, effY, ripples, freqBins } = physics;
   const warpNorm = warpIntensity / 100;
-  const pad = Math.min(w, h) * 0.05;
+  const pad = Math.min(w, h) * 0.048;
 
   ctx.save();
   ctx.strokeStyle = theme.hairline;
   ctx.lineWidth = 1;
   ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-  // Compute dense uniform optical grid spacing
-  const targetSpacing = Math.max(18, Math.round(Math.min(w, h) / 28));
-  const innerW = w - pad * 2.6;
-  const innerH = h - pad * 2.6;
+  const targetSpacing = Math.max(17, Math.round(Math.min(w, h) / 30));
+  const innerW = w - pad * 2.5;
+  const innerH = h - pad * 2.5;
   const cols = Math.max(12, Math.floor(innerW / targetSpacing));
   const rows = Math.max(12, Math.floor(innerH / targetSpacing));
   const stepX = innerW / (cols - 1);
   const stepY = innerH / (rows - 1);
   const startX = (w - innerW) / 2;
   const startY = (h - innerH) / 2;
-  const maxDotR = Math.min(stepX, stepY) * 0.44;
+  const maxDotR = Math.min(stepX, stepY) * 0.45;
   const centerX = w * 0.5;
   const centerY = h * 0.5;
   const maxStageDist = Math.hypot(centerX, centerY);
@@ -435,32 +581,34 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
       const gy = startY + r * stepY;
 
       const distCenter = Math.hypot(gx - centerX, gy - centerY);
-      const normCenter = distCenter / maxStageDist;
+      const normCenter = distCenter / Math.max(1, maxStageDist);
 
-      // Base harmonic wave breathing + live audio bass ripple from center
+      // Map column to FFT frequency band
+      const binIdx = Math.min(freqBins.length - 1, Math.floor((c / cols) * freqBins.length * 0.7));
+      const fftVal = (freqBins[binIdx] || 0) / 255;
+
       const wave =
-        Math.sin(distCenter * 0.025 - time * (config.bpm / 30)) * 0.5 +
-        Math.cos((c - r) * 0.35 + time * 1.6) * 0.5;
+        Math.sin(distCenter * 0.026 - time * (bpm / 28)) * 0.5 +
+        Math.cos((c - r) * 0.36 + time * 1.7) * 0.5;
       const audioBoost =
-        audio.bass * Math.max(0, 1 - Math.abs(normCenter - 0.38) * 2.6) * 0.95 +
-        audio.mid * 0.25;
+        energy.bass * Math.max(0, 1 - Math.abs(normCenter - 0.38) * 2.4) * 0.92 +
+        energy.treble * 0.28 +
+        fftVal * 0.45;
 
-      let scale = 0.24 + (wave * 0.5 + 0.5) * 0.32 * (0.4 + warpNorm) + audioBoost;
-      let angle = wave * 0.6 + time * 0.4;
+      let scale = 0.24 + (wave * 0.5 + 0.5) * 0.34 * (0.35 + warpNorm) + audioBoost;
+      let angle = wave * 0.65 + time * 0.45;
       let isAccent = false;
 
-      // Mouse optical lens / gravitational distortion
-      if (isHovering) {
-        const dx = gx - mx;
-        const dy = gy - my;
-        const dMouse = Math.hypot(dx, dy);
-        const lensR = Math.min(w, h) * (0.24 + warpNorm * 0.24);
-        if (dMouse < lensR) {
-          const lensFactor = Math.pow(1 - dMouse / lensR, 1.7);
-          scale += lensFactor * (0.72 + warpNorm * 0.45);
-          angle = Math.atan2(dy, dx);
-          if (lensFactor > 0.52) isAccent = true;
-        }
+      // Interactive Cursor Gravity Lens
+      const dx = gx - effX;
+      const dy = gy - effY;
+      const dMouse = Math.hypot(dx, dy);
+      const lensR = Math.min(w, h) * (0.24 + warpNorm * 0.22);
+      if (dMouse < lensR) {
+        const lensFactor = Math.pow(1 - dMouse / lensR, 1.7);
+        scale += lensFactor * (0.74 + warpNorm * 0.45);
+        angle = Math.atan2(dy, dx);
+        if (lensFactor > 0.48) isAccent = true;
       }
 
       // Click shockwave ring energy
@@ -468,18 +616,16 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
       if (shock.radialDisplacement > 0.01) {
         scale += shock.radialDisplacement * 0.85;
         angle += shock.radialDisplacement * Math.PI;
-        if (shock.accentHighlight > 0.22) isAccent = true;
+        if (shock.accentHighlight > 0.2) isAccent = true;
       }
 
-      const clampedScale = Math.max(0.08, Math.min(1.18, scale));
+      const clampedScale = Math.max(0.08, Math.min(1.22, scale));
       const radius = maxDotR * clampedScale;
 
       ctx.save();
       ctx.translate(gx, gy);
       ctx.rotate(angle);
 
-      // Alternate geometric primitives by grid parity for Swiss optical texture
-      const parity = (r + c) % 4;
       if (isAccent) {
         ctx.fillStyle = theme.accent;
         ctx.strokeStyle = theme.accent;
@@ -488,13 +634,12 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
         ctx.strokeStyle = theme.muted;
       }
 
+      const parity = (r + c) % 4;
       if (parity === 0 && clampedScale > 0.68) {
-        // Rotating architectural micro-bar
         const barLen = radius * 2.1;
         const barThick = Math.max(1.6, radius * 0.42);
         ctx.fillRect(-barLen / 2, -barThick / 2, barLen, barThick);
       } else if (parity === 2 && clampedScale < 0.48) {
-        // Precision crosshair (+)
         const arm = Math.max(2.5, radius * 1.4);
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -504,7 +649,6 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
         ctx.lineTo(0, arm);
         ctx.stroke();
       } else {
-        // Razor-sharp optical halftone dot
         ctx.beginPath();
         ctx.arc(0, 0, Math.max(1.2, radius), 0, Math.PI * 2);
         ctx.fill();
@@ -514,11 +658,14 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
     }
   }
 
-  // Central Brutalist Typographic Lockup Plate (crisp legibility over optical matrix)
+  // Central Brutalist Typographic Lockup Plate
   const cleanHeadline = (headline || 'KAGE STUDIO').toUpperCase();
-  const cleanSub = (subLabel || 'OPTICAL KINETIC LAB // 02').toUpperCase();
-  const plateW = Math.min(w * 0.78, Math.max(w * 0.46, cleanHeadline.length * Math.min(w, h) * 0.044));
-  const plateH = Math.min(h * 0.28, Math.max(115, Math.min(w, h) * 0.23));
+  const cleanSub = (subLabel || 'AUDIOVISUAL KINETIC LAB').toUpperCase();
+  const plateW = Math.min(
+    w * 0.8,
+    Math.max(w * 0.48, cleanHeadline.length * Math.min(w, h) * 0.044)
+  );
+  const plateH = Math.min(h * 0.28, Math.max(112, Math.min(w, h) * 0.23));
   const plateX = centerX - plateW / 2;
   const plateY = centerY - plateH / 2;
 
@@ -528,7 +675,6 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
   ctx.lineWidth = 1.5;
   ctx.strokeRect(plateX, plateY, plateW, plateH);
 
-  // Selective accent corner tag on plate
   ctx.fillStyle = theme.accent;
   ctx.fillRect(plateX, plateY, 12, plateH);
 
@@ -537,7 +683,7 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
     cleanHeadline,
     plateW * 0.84,
     Math.round(plateH * 0.46),
-    20
+    18
   );
   ctx.fillStyle = theme.fg;
   ctx.font = `900 ${hlSize}px ${FONT_STACKS.display}`;
@@ -552,16 +698,15 @@ function renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio) {
 
 /**
  * ============================================================================
- * MODE 3: BRUTALIST GRID (SWISS EDITORIAL, MARQUEE BANDS & CLICK-TO-INVERT)
+ * MODE 03: BRUTALIST GRID (SWISS EDITORIAL, MARQUEES & WIREFRAME GEOMETRY)
  * ============================================================================
  */
-function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
+function renderBrutalistGrid(ctx, w, h, config, theme, physics, energy) {
   const { headline, subLabel, warpIntensity, bpm } = config;
-  const { time, mx, my, vx, ripples, gridInverted } = physics;
+  const { time, effX, effY, vx, ripples, gridInverted, freqBins } = physics;
   const warpNorm = warpIntensity / 100;
   const pad = Math.min(w, h) * 0.045;
 
-  // Click-to-invert brutalist polarity swap
   const baseBg = gridInverted ? theme.fg : theme.bg;
   const baseFg = gridInverted ? theme.bg : theme.fg;
   const baseHairline = gridInverted
@@ -579,24 +724,21 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
   const gridW = w - pad * 2;
   const gridH = h - pad * 2;
 
-  // Modular Swiss grid proportions
-  const marqueeH = Math.max(32, gridH * 0.075);
+  const marqueeH = Math.max(30, gridH * 0.075);
   const splitX = gridX + gridW * 0.62;
   const midY = gridY + marqueeH + (gridH - marqueeH * 2) * 0.56;
 
-  // Outer structural border
   ctx.strokeStyle = baseFg;
   ctx.lineWidth = 1.5;
   ctx.strokeRect(gridX, gridY, gridW, gridH);
 
-  // Helper for infinite kinetic marquee band
-  const drawMarqueeBand = (y, bandH, text, direction = 1, invertedBand = false) => {
+  const drawMarqueeBand = (y, bandH, text, direction = 1, accentBand = false) => {
     ctx.save();
     ctx.beginPath();
     ctx.rect(gridX, y, gridW, bandH);
     ctx.clip();
 
-    if (invertedBand) {
+    if (accentBand) {
       ctx.fillStyle = theme.accent;
       ctx.fillRect(gridX, y, gridW, bandH);
     }
@@ -604,11 +746,12 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
     const fontSize = Math.round(bandH * 0.56);
     ctx.font = `900 ${fontSize}px ${FONT_STACKS.display}`;
     const unitText = `${text}  ///  `;
-    const unitW = ctx.measureText(unitText).width;
-    const speed = (65 + bpm * 0.65 + Math.abs(vx) * 0.35 + audio.bass * 120) * (0.4 + warpNorm);
-    const offset = ((time * speed * direction) % unitW + unitW) % unitW;
+    const unitW = Math.max(40, ctx.measureText(unitText).width);
+    const speed =
+      (65 + bpm * 0.6 + Math.abs(vx) * 0.32 + energy.bass * 125) * (0.35 + warpNorm * 0.8);
+    const offset = (((time * speed * direction) % unitW) + unitW) % unitW;
 
-    ctx.fillStyle = invertedBand ? theme.accentContrast : baseFg;
+    ctx.fillStyle = accentBand ? theme.accentContrast : baseFg;
     let drawX = gridX - offset;
     while (drawX < gridX + gridW + unitW) {
       ctx.fillText(unitText, drawX, y + bandH * 0.72);
@@ -622,14 +765,13 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
   };
 
   const cleanHeadline = (headline || 'KAGE STUDIO').toUpperCase();
-  const cleanSub = (subLabel || 'OPTICAL KINETIC LAB // 02').toUpperCase();
+  const cleanSub = (subLabel || 'AUDIOVISUAL KINETIC LAB').toUpperCase();
 
-  // Top & Bottom opposing kinetic marquees
   drawMarqueeBand(gridY, marqueeH, `${cleanHeadline} • ${cleanSub}`, 1, false);
   drawMarqueeBand(
     gridY + gridH - marqueeH,
     marqueeH,
-    `SWISS BRUTALIST SYSTEM • CLICK CANVAS TO INVERT POLARITY`,
+    `SWISS BRUTALIST SYSTEM • CLICK STAGE TO INVERT POLARITY`,
     -1,
     true
   );
@@ -644,46 +786,48 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
   ctx.lineTo(gridX + gridW, midY);
   ctx.stroke();
 
-  // Cell 1 (Top-Left): Monumental Brutalist Headline & Sub-Label
+  // Cell 1: Monumental Brutalist Headline
   const c1X = gridX + 20;
-  const c1Y = gridY + marqueeH + 24;
-  const c1W = splitX - gridX - 40;
-  const c1H = midY - (gridY + marqueeH) - 48;
+  const c1Y = gridY + marqueeH + 22;
+  const c1W = Math.max(80, splitX - gridX - 40);
+  const c1H = Math.max(80, midY - (gridY + marqueeH) - 44);
 
   ctx.fillStyle = theme.accent;
   ctx.font = `700 ${Math.max(10, Math.round(Math.min(w, h) * 0.015))}px ${FONT_STACKS.mono}`;
   drawTrackedText(ctx, 'MODULE 01 // TYPOGRAPHIC CORE', c1X, c1Y + 12, 2, 'left');
 
-  const bigSize = fitFontToWidth(ctx, cleanHeadline, c1W, Math.round(c1H * 0.44), 24);
+  const bigSize = fitFontToWidth(ctx, cleanHeadline, c1W, Math.round(c1H * 0.44), 20);
   ctx.fillStyle = baseFg;
   ctx.font = `900 ${bigSize}px ${FONT_STACKS.display}`;
   drawTrackedText(ctx, cleanHeadline, c1X, c1Y + c1H * 0.56, 2, 'left');
 
   ctx.fillStyle = baseFg;
-  ctx.globalAlpha = 0.72;
-  ctx.font = `700 ${Math.max(11, Math.round(Math.min(w, h) * 0.017))}px ${FONT_STACKS.mono}`;
-  drawTrackedText(ctx, cleanSub, c1X, c1Y + c1H * 0.84, 1.8, 'left');
+  ctx.globalAlpha = 0.74;
+  ctx.font = `700 ${Math.max(11, Math.round(Math.min(w, h) * 0.016))}px ${FONT_STACKS.mono}`;
+  drawTrackedText(ctx, cleanSub, c1X, c1Y + c1H * 0.85, 1.8, 'left');
   ctx.globalAlpha = 1;
 
-  // Cell 2 (Top-Right): Rotating Architectural Wireframe Octagon & Radar Reticle
+  // Cell 2: Rotating Octagonal Wireframe Geometry
   const c2CX = splitX + (gridX + gridW - splitX) / 2;
   const c2CY = gridY + marqueeH + (midY - (gridY + marqueeH)) / 2;
-  const maxR = Math.min(gridX + gridW - splitX, midY - (gridY + marqueeH)) * 0.38;
+  const maxR = Math.max(
+    24,
+    Math.min(gridX + gridW - splitX, midY - (gridY + marqueeH)) * 0.38
+  );
 
   ctx.save();
   ctx.translate(c2CX, c2CY);
-  const mouseTilt = ((mx - c2CX) / Math.max(w, 300)) * 1.4;
-  const rot = time * (0.45 + warpNorm * 0.7) + mouseTilt;
+  const mouseTilt = ((effX - c2CX) / Math.max(w, 300)) * 1.4;
+  const rot = time * (0.45 + warpNorm * 0.65) + mouseTilt;
 
-  // Outer concentric technical rings
   [1.0, 0.74, 0.48].forEach((scale, idx) => {
     ctx.save();
     ctx.rotate(idx % 2 === 0 ? rot : -rot * 1.3);
     ctx.strokeStyle = idx === 1 ? theme.accent : baseFg;
-    ctx.lineWidth = idx === 1 ? 2 : 1.2;
+    ctx.lineWidth = idx === 1 ? 2.2 : 1.2;
     ctx.beginPath();
     const sides = idx === 0 ? 8 : idx === 1 ? 6 : 4;
-    const pulseR = maxR * scale * (1 + audio.bass * 0.14);
+    const pulseR = maxR * scale * (1 + energy.bass * 0.16);
     for (let s = 0; s < sides; s++) {
       const a = (Math.PI * 2 * s) / sides;
       const px = Math.cos(a) * pulseR;
@@ -696,7 +840,6 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
     ctx.restore();
   });
 
-  // Crosshair axes
   ctx.strokeStyle = baseHairline;
   ctx.beginPath();
   ctx.moveTo(-maxR * 1.15, 0);
@@ -706,16 +849,22 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
   ctx.stroke();
   ctx.restore();
 
-  // Cell 3 (Bottom-Left): Live Coordinate & Frequency Telemetry Matrix
+  // Cell 3: Live Coordinate & Frequency Telemetry
   const c3X = gridX + 20;
-  const c3Y = midY + 24;
-  const c3H = gridY + gridH - marqueeH - midY - 36;
-  const dominantFreq = Math.round(55 + audio.bass * 180 + (my / Math.max(h, 1)) * 420);
+  const c3Y = midY + 20;
+  const c3H = Math.max(60, gridY + gridH - marqueeH - midY - 32);
+  const dominantFreq = Math.round(55 + energy.bass * 210 + (effY / Math.max(h, 1)) * 420);
 
   const telemetry = [
-    { k: 'CURSOR VECTOR', v: `X:${String(Math.round(mx)).padStart(4, '0')}  Y:${String(Math.round(my)).padStart(4, '0')}` },
+    {
+      k: 'CURSOR VECTOR',
+      v: `X:${String(Math.round(effX)).padStart(4, '0')}  Y:${String(Math.round(effY)).padStart(4, '0')}`
+    },
     { k: 'TEMPO / CLOCK', v: `${bpm} BPM // ${(time % 60).toFixed(2)}S` },
-    { k: 'SPECTRAL PEAK', v: `${dominantFreq} HZ // GAIN ${Math.round((0.4 + audio.bass) * 100)}%` },
+    {
+      k: 'SPECTRAL PEAK',
+      v: `${dominantFreq} HZ // GAIN ${Math.round((0.35 + energy.bass) * 100)}%`
+    },
     { k: 'POLARITY STATE', v: gridInverted ? 'INVERTED [01]' : 'STANDARD [00]' }
   ];
 
@@ -729,21 +878,24 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
     drawTrackedText(ctx, row.v, splitX - 20, ry, 1.5, 'right');
   });
 
-  // Cell 4 (Bottom-Right): 16-Bar Live Audio & Kinetic Step Matrix
+  // Cell 4: 16-Bar Live FFT & Kinetic Spectrum Matrix
   const c4X = splitX + 18;
-  const c4Y = midY + 20;
-  const c4W = gridX + gridW - splitX - 36;
-  const c4H = gridY + gridH - marqueeH - midY - 40;
+  const c4Y = midY + 18;
+  const c4W = Math.max(40, gridX + gridW - splitX - 36);
+  const c4H = Math.max(40, gridY + gridH - marqueeH - midY - 36);
   const bars = 16;
   const barStep = c4W / bars;
   const barW = Math.max(3, barStep * 0.58);
 
   for (let b = 0; b < bars; b++) {
+    const binIdx = Math.min(freqBins.length - 1, Math.floor((b / bars) * freqBins.length * 0.72));
+    const fftNorm = (freqBins[binIdx] || 0) / 255;
     const phase = time * (bpm / 15) + b * 0.55;
     const val =
-      0.2 +
-      (Math.sin(phase) * 0.5 + 0.5) * 0.55 * (0.4 + warpNorm) +
-      audio.bass * (b % 4 === 0 ? 0.55 : 0.25);
+      0.18 +
+      (Math.sin(phase) * 0.5 + 0.5) * 0.46 * (0.35 + warpNorm * 0.7) +
+      energy.bass * (b % 4 === 0 ? 0.55 : 0.24) +
+      fftNorm * 0.55;
     const clamped = Math.min(1, val);
     const bh = Math.max(6, c4H * clamped);
 
@@ -751,7 +903,7 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
     ctx.fillRect(c4X + b * barStep, c4Y + c4H - bh, barW, bh);
   }
 
-  // Render active click shockwave rings over grid
+  // Click shockwaves
   ripples.forEach((r) => {
     const age = time - r.birth;
     if (age >= 0 && age <= 1.6) {
@@ -772,116 +924,151 @@ function renderBrutalistGrid(ctx, w, h, config, theme, physics, audio) {
 
 /**
  * ============================================================================
- * MODE 4: OSCILLOSCOPE (32-LAYER 3D-PROJECTED PARAMETRIC WAVE SCULPTURE)
- * Inspired by Joy Division / Teenage Engineering OP-1 Vector Displays
+ * MODE 04: 3D OSCILLOSCOPE (FIXED & UPGRADED — 36 PERSPECTIVE RIBBON WAVES)
+ * Clamped safeZ perspective math + glowing horizon grid + guaranteed Frame 1 geometry
  * ============================================================================
  */
-function renderOscilloscope(ctx, w, h, config, theme, physics, audio) {
+function renderOscilloscope3D(ctx, w, h, config, theme, physics, energy) {
   const { headline, subLabel, warpIntensity, bpm } = config;
-  const { time, mx, my, isHovering, ripples, freqBins } = physics;
+  const { time, effX, effY, ripples, freqBins } = physics;
   const warpNorm = warpIntensity / 100;
-  const pad = Math.min(w, h) * 0.05;
+  const pad = Math.min(w, h) * 0.048;
 
   ctx.save();
   ctx.strokeStyle = theme.hairline;
   ctx.lineWidth = 1;
   ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-  // Top OP-1 style hardware header bar
   const cleanHeadline = (headline || 'KAGE STUDIO').toUpperCase();
-  const cleanSub = (subLabel || 'OPTICAL KINETIC LAB // 02').toUpperCase();
+  const cleanSub = (subLabel || 'AUDIOVISUAL KINETIC LAB').toUpperCase();
 
+  // Header lockup
   ctx.fillStyle = theme.fg;
   ctx.font = `900 ${Math.max(18, Math.round(Math.min(w, h) * 0.042))}px ${FONT_STACKS.display}`;
   drawTrackedText(ctx, cleanHeadline, pad + 18, pad + Math.min(w, h) * 0.055, 3, 'left');
 
   ctx.fillStyle = theme.accent;
   ctx.font = `700 ${Math.max(10, Math.round(Math.min(w, h) * 0.015))}px ${FONT_STACKS.mono}`;
-  drawTrackedText(ctx, `OSC-32 // ${bpm} BPM`, w - pad - 18, pad + Math.min(w, h) * 0.048, 2, 'right');
+  drawTrackedText(
+    ctx,
+    `3D OSC-36 // ${bpm} BPM`,
+    w - pad - 18,
+    pad + Math.min(w, h) * 0.048,
+    2,
+    'right'
+  );
 
-  // 32 Perspective-Projected Frequency Scanlines
-  const numLines = 32;
+  // 1. Glowing 3D Perspective Horizon Grid
+  const horizonY = h * 0.22;
+  const floorBottomY = h * 0.86;
+  const vanishX = w * 0.5 + ((effX - w * 0.5) / Math.max(w, 1)) * (w * 0.14);
+  const gridCols = 14;
+
+  ctx.save();
+  ctx.strokeStyle = theme.accent;
+  ctx.globalAlpha = 0.22;
+  ctx.lineWidth = 1;
+
+  // Horizon baseline
+  ctx.beginPath();
+  ctx.moveTo(pad + 12, horizonY);
+  ctx.lineTo(w - pad - 12, horizonY);
+  ctx.stroke();
+
+  // Perspective converging floor rays
+  for (let i = 0; i <= gridCols; i++) {
+    const t = i / gridCols;
+    const bottomX = pad + 12 + t * (w - pad * 2 - 24);
+    const topX = vanishX + (t - 0.5) * (w * 0.34);
+    ctx.beginPath();
+    ctx.moveTo(topX, horizonY);
+    ctx.lineTo(bottomX, floorBottomY);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 2. 36 Perspective-Projected 3D Frequency Ribbon Waves (back-to-front painter's order)
+  const numWaves = 36;
   const samples = 96;
-  const topY = h * 0.23;
-  const bottomY = h * 0.83;
-  const maxPeakHeight = (bottomY - topY) * (0.28 + warpNorm * 0.24);
+  const fov = 1.15;
+  const maxPeakHeight = (floorBottomY - horizonY) * (0.28 + warpNorm * 0.22);
 
-  for (let lineIdx = 0; lineIdx < numLines; lineIdx++) {
-    // depth 0 = far back, 1 = front foreground
-    const depth = lineIdx / (numLines - 1);
-    const perspScale = 0.56 + depth * 0.44;
-    const baseY = topY + Math.pow(depth, 1.08) * (bottomY - topY);
-    const lineSpanW = (w - pad * 2.8) * perspScale;
-    const leftX = w * 0.5 - lineSpanW / 2;
+  for (let waveIdx = 0; waveIdx < numWaves; waveIdx++) {
+    // depthNorm: 0 = farthest horizon, 1 = closest foreground
+    const depthNorm = waveIdx / (numWaves - 1);
+    const rawZ = 2.4 - depthNorm * 1.65; // 2.4 -> 0.75
+    const safeZ = Math.max(0.2, rawZ); // Mandatory clamped perspective division
+    const perspective = fov / safeZ;
+
+    const baseY = horizonY + Math.pow(depthNorm, 1.12) * (floorBottomY - horizonY);
+    const spanW = Math.min(w - pad * 2.2, (w * 0.56) * perspective);
+    const leftX = w * 0.5 - spanW / 2 + ((effX - w * 0.5) * 0.08 * (1 - depthNorm));
 
     ctx.beginPath();
-    ctx.moveTo(leftX, baseY + 40);
+    ctx.moveTo(leftX, baseY + 38);
     ctx.lineTo(leftX, baseY);
 
-    let maxLineElevation = 0;
+    let peakElevation = 0;
 
     for (let s = 0; s <= samples; s++) {
-      const u = s / samples; // 0 .. 1 across scanline
-      const x = leftX + u * lineSpanW;
+      const u = s / samples;
+      const x = leftX + u * spanW;
 
-      // Bell-curve central ridge envelope (classic Joy Division / OP-1 topography)
-      const centerEnv = Math.pow(Math.sin(u * Math.PI), 2.1);
+      // Sculptural central envelope so edges taper smoothly onto the grid
+      const centerEnv = Math.pow(Math.sin(u * Math.PI), 1.85);
 
-      // Sample real Web Audio FFT bin if active, combined with parametric harmonic oscillators
-      const binIdx = Math.min(freqBins.length - 1, Math.floor(u * freqBins.length * 0.65));
-      const fftVal = (freqBins[binIdx] || 0) / 255;
+      // Blend real FFT bins (when audio active) + guaranteed procedural multi-harmonic wave
+      const binIdx = Math.min(freqBins.length - 1, Math.floor(u * freqBins.length * 0.72));
+      const fftNorm = (freqBins[binIdx] || 0) / 255;
 
-      const harmonic1 = Math.sin(u * 14.0 - time * (bpm / 24) + lineIdx * 0.42);
-      const harmonic2 = Math.cos(u * 29.0 + time * 3.1 - lineIdx * 0.27);
-      const harmonic3 = Math.sin(u * 52.0 - time * 5.2 + lineIdx * 0.65);
+      const h1 = Math.sin(u * 13.0 - time * (bpm / 22) + waveIdx * 0.38);
+      const h2 = Math.cos(u * 27.0 + time * 2.8 - waveIdx * 0.24);
+      const h3 = Math.sin(u * 48.0 - time * 4.6 + waveIdx * 0.58);
 
-      const proceduralRidge =
-        Math.abs(harmonic1 * 0.55 + harmonic2 * 0.3 + harmonic3 * 0.15) *
-        (0.35 + warpNorm * 0.85 + audio.bass * 1.15);
+      const harmonicRidge =
+        Math.abs(h1 * 0.54 + h2 * 0.3 + h3 * 0.16) *
+        (0.45 + warpNorm * 0.75 + energy.bass * 1.1 + energy.mid * 0.45);
 
-      let elevation = centerEnv * maxPeakHeight * (proceduralRidge * 0.72 + fftVal * 0.85);
+      let elevation = centerEnv * maxPeakHeight * (harmonicRidge * 0.74 + fftNorm * 0.85);
 
-      // Interactive Mouse Gravity Well (pulls ridges into dramatic sculptural peaks)
-      if (isHovering) {
-        const dMouse = Math.hypot(x - mx, baseY - my);
-        const wellRadius = Math.min(w, h) * (0.2 + warpNorm * 0.18);
-        if (dMouse < wellRadius) {
-          const pull = Math.pow(1 - dMouse / wellRadius, 2);
-          elevation += pull * maxPeakHeight * (0.75 + warpNorm * 0.5);
-        }
+      // Interactive Cursor Gravity Well
+      const dMouse = Math.hypot(x - effX, baseY - effY);
+      const wellRadius = Math.min(w, h) * (0.21 + warpNorm * 0.16);
+      if (dMouse < wellRadius) {
+        const pull = Math.pow(1 - dMouse / wellRadius, 2);
+        elevation += pull * maxPeakHeight * (0.78 + warpNorm * 0.48);
       }
 
-      // Click shockwave ripples traversing the 3D wave mesh
+      // Click Shockwave Ripples
       const shock = sampleShockwaves(ripples, x, baseY, time, Math.max(w, h));
       if (shock.radialDisplacement > 0.01) {
-        elevation += shock.radialDisplacement * maxPeakHeight * 0.75;
+        elevation += shock.radialDisplacement * maxPeakHeight * 0.8;
       }
 
-      maxLineElevation = Math.max(maxLineElevation, elevation);
-      const y = baseY - elevation;
-      ctx.lineTo(x, y);
+      peakElevation = Math.max(peakElevation, elevation);
+      ctx.lineTo(x, baseY - elevation);
     }
 
-    ctx.lineTo(leftX + lineSpanW, baseY);
-    ctx.lineTo(leftX + lineSpanW, baseY + 40);
+    ctx.lineTo(leftX + spanW, baseY);
+    ctx.lineTo(leftX + spanW, baseY + 38);
     ctx.closePath();
 
-    // Occlude background lines cleanly with solid theme background fill
+    // Solid background occlusion creates clean 3D hidden-surface removal
     ctx.fillStyle = theme.bg;
     ctx.fill();
 
-    // Highlight energetic foreground peaks with selective theme accent
-    const isHotLine =
-      (lineIdx % 8 === 0 && audio.bass > 0.25) ||
-      maxLineElevation > maxPeakHeight * 0.92;
-    ctx.strokeStyle = isHotLine ? theme.accent : theme.fg;
-    ctx.globalAlpha = 0.35 + depth * 0.65;
-    ctx.lineWidth = isHotLine ? 1.8 : 1.1 + depth * 0.5;
+    // Depth-faded stroke opacity + active theme accent highlight on energetic peaks
+    const isAccentWave =
+      (waveIdx % 6 === 0 && energy.bass > 0.22) ||
+      peakElevation > maxPeakHeight * 0.88;
+    ctx.strokeStyle = isAccentWave ? theme.accent : theme.fg;
+    ctx.globalAlpha = 0.24 + depthNorm * 0.76;
+    ctx.lineWidth = isAccentWave ? 1.9 : 1.0 + depthNorm * 0.65;
     ctx.stroke();
     ctx.globalAlpha = 1;
   }
 
-  // Bottom OP-1 style technical telemetry footer
+  // Bottom technical telemetry footer
   ctx.strokeStyle = theme.hairline;
   ctx.beginPath();
   ctx.moveTo(pad + 18, h - pad - 36);
@@ -893,7 +1080,7 @@ function renderOscilloscope(ctx, w, h, config, theme, physics, audio) {
   drawTrackedText(ctx, cleanSub, pad + 18, h - pad - 16, 2, 'left');
   drawTrackedText(
     ctx,
-    `BASS ${Math.round(audio.bass * 100)}% // WAVEFORM 32X96`,
+    `BASS ${Math.round(energy.bass * 100)}% // MESH 36×96`,
     w - pad - 18,
     h - pad - 16,
     2,
@@ -905,37 +1092,227 @@ function renderOscilloscope(ctx, w, h, config, theme, physics, audio) {
 
 /**
  * ============================================================================
- * MASTER HIGH-DPI CANVAS COMPOSITOR
+ * MODE 05: PARTICLE VORTEX (900+ 3D ATTRACTOR GLYPHS & VECTOR SHARDS)
+ * Explodes outward on every kick hit and swirls around the user's cursor
  * ============================================================================
  */
-function renderMasterStage(ctx, w, h, config, theme, physics, audio, grainPattern) {
+function renderParticleVortex(ctx, w, h, config, theme, physics, energy) {
+  const { headline, subLabel, warpIntensity, bpm } = config;
+  const { time, effX, effY, ripples, particles } = physics;
+  const warpNorm = warpIntensity / 100;
+  const pad = Math.min(w, h) * 0.048;
+
   ctx.save();
-  // Base background fill
+  ctx.strokeStyle = theme.hairline;
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+  // Subtle orbital reticle rings around vortex center
+  const cx = w * 0.5 + (effX - w * 0.5) * 0.28;
+  const cy = h * 0.5 + (effY - h * 0.5) * 0.28;
+  const baseScale = Math.min(w, h) * 0.44;
+  const kickExplosion = 1 + energy.bass * (0.42 + warpNorm * 0.35);
+
+  [0.36, 0.68, 1.0].forEach((rMult, idx) => {
+    ctx.save();
+    ctx.strokeStyle = idx === 1 ? theme.accent : theme.hairline;
+    ctx.globalAlpha = idx === 1 ? 0.35 : 0.7;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(cx, cy, baseScale * rMult * kickExplosion, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Render 940+ 3D-projected orbiting glyphs, pixels, and vector shards
+  const fov = 1.25;
+  ctx.font = `700 10px ${FONT_STACKS.mono}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (let i = 0; i < particles.length; i++) {
+    const pt = particles[i];
+
+    // Orbital swirl acceleration + kick drum radial burst
+    const theta =
+      pt.angle +
+      time * pt.speed * (0.55 + warpNorm * 0.85) +
+      Math.sin(time * 1.4 + pt.phase) * 0.35 * warpNorm;
+
+    const radialPulse =
+      pt.baseRadius *
+      baseScale *
+      kickExplosion *
+      (1 + Math.sin(time * 2.2 + pt.phase) * 0.08 * warpNorm);
+
+    // 3D depth oscillation with safeZ clamp
+    const rawZ =
+      pt.baseZ + Math.sin(time * 1.3 + pt.phase) * 0.45 - energy.bass * 0.32;
+    const safeZ = Math.max(0.2, rawZ);
+    const persp = fov / safeZ;
+
+    let px = cx + Math.cos(theta) * radialPulse * persp;
+    let py = cy + Math.sin(theta) * radialPulse * 0.84 * persp;
+
+    // Interactive Cursor Swirl / Repulsion Field
+    const dx = px - effX;
+    const dy = py - effY;
+    const dist = Math.hypot(dx, dy);
+    const fieldR = Math.min(w, h) * (0.24 + warpNorm * 0.16);
+    let nearCursor = false;
+
+    if (dist < fieldR && dist > 0.001) {
+      const f = Math.pow(1 - dist / fieldR, 1.6);
+      const swirlAngle = Math.atan2(dy, dx) + f * 1.25;
+      const newDist = dist + f * 36 * (0.4 + warpNorm);
+      px = effX + Math.cos(swirlAngle) * newDist;
+      py = effY + Math.sin(swirlAngle) * newDist;
+      nearCursor = f > 0.38;
+    }
+
+    // Click shockwave impulse
+    const shock = sampleShockwaves(ripples, px, py, time, Math.max(w, h));
+    if (shock.radialDisplacement > 0.01) {
+      const ang = Math.atan2(py - cy, px - cx);
+      px += Math.cos(ang) * shock.radialDisplacement * 44;
+      py += Math.sin(ang) * shock.radialDisplacement * 44;
+      nearCursor = true;
+    }
+
+    // Skip particles outside inner frame
+    if (px < pad + 6 || px > w - pad - 6 || py < pad + 6 || py > h - pad - 6) continue;
+
+    const alpha = Math.max(0.18, Math.min(0.96, (1.35 / safeZ) * 0.65));
+    const pSize = Math.max(1.2, pt.size * persp * 0.85);
+    const useAccent = pt.isAccent || nearCursor || (energy.bass > 0.55 && i % 5 === 0);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = useAccent ? theme.accent : theme.fg;
+    ctx.strokeStyle = useAccent ? theme.accent : theme.fg;
+
+    if (pt.kind === 'glyph') {
+      ctx.fillText(pt.glyph, px, py);
+    } else if (pt.kind === 'shard') {
+      ctx.translate(px, py);
+      ctx.rotate(theta + Math.PI / 2);
+      ctx.lineWidth = Math.max(1, pSize * 0.45);
+      ctx.beginPath();
+      ctx.moveTo(-pSize * 2.2, 0);
+      ctx.lineTo(pSize * 2.2, 0);
+      ctx.stroke();
+    } else {
+      ctx.fillRect(px - pSize / 2, py - pSize / 2, pSize, pSize);
+    }
+    ctx.restore();
+  }
+
+  // Central Brutalist Typography Lockup floating cleanly over the vortex core
+  const cleanHeadline = (headline || 'KAGE STUDIO').toUpperCase();
+  const cleanSub = (subLabel || 'AUDIOVISUAL KINETIC LAB').toUpperCase();
+  const hlSize = fitFontToWidth(
+    ctx,
+    cleanHeadline,
+    w * 0.72,
+    Math.round(Math.min(w, h) * 0.115),
+    22
+  );
+
+  // Subtle dark/light halo behind central type for razor-sharp readability
+  ctx.save();
+  ctx.fillStyle = theme.bg;
+  ctx.globalAlpha = 0.78;
+  const pillW = Math.min(w * 0.78, cleanHeadline.length * hlSize * 0.62 + 48);
+  const pillH = hlSize * 1.65;
+  ctx.fillRect(w * 0.5 - pillW / 2, h * 0.5 - pillH / 2, pillW, pillH);
+  ctx.restore();
+
+  ctx.strokeStyle = theme.accent;
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(w * 0.5 - pillW / 2, h * 0.5 - pillH / 2, pillW, pillH);
+
+  ctx.fillStyle = theme.fg;
+  ctx.font = `900 ${hlSize}px ${FONT_STACKS.display}`;
+  drawTrackedText(ctx, cleanHeadline, w * 0.5, h * 0.5 + hlSize * 0.16, 4, 'center');
+
+  ctx.fillStyle = theme.accent;
+  ctx.font = `700 ${Math.max(10, Math.round(Math.min(w, h) * 0.015))}px ${FONT_STACKS.mono}`;
+  drawTrackedText(
+    ctx,
+    `${cleanSub} // ${bpm} BPM`,
+    w * 0.5,
+    h * 0.5 + pillH * 0.36,
+    2.2,
+    'center'
+  );
+
+  ctx.restore();
+}
+
+/**
+ * ============================================================================
+ * MASTER HIGH-DPI CANVAS COMPOSITOR (NEVER BLANKS ON RESIZE OR MODE SWITCH)
+ * ============================================================================
+ */
+function renderMasterStage(ctx, w, h, config, theme, physics, energy, grainPattern) {
+  ctx.save();
+
+  // Solid theme background
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Render active visual lab mode
-  if (config.mode === 'kinetic-type') {
-    renderKineticTypeWarp(ctx, w, h, config, theme, physics, audio);
-  } else if (config.mode === 'halftone-matrix') {
-    renderHalftoneMatrix(ctx, w, h, config, theme, physics, audio);
-  } else if (config.mode === 'brutalist-grid') {
-    renderBrutalistGrid(ctx, w, h, config, theme, physics, audio);
-  } else if (config.mode === 'oscilloscope') {
-    renderOscilloscope(ctx, w, h, config, theme, physics, audio);
+  // Dispatch active visual mode
+  switch (config.mode) {
+    case 'halftone-matrix':
+      renderHalftoneMatrix(ctx, w, h, config, theme, physics, energy);
+      break;
+    case 'brutalist-grid':
+      renderBrutalistGrid(ctx, w, h, config, theme, physics, energy);
+      break;
+    case 'oscilloscope-3d':
+      renderOscilloscope3D(ctx, w, h, config, theme, physics, energy);
+      break;
+    case 'particle-vortex':
+      renderParticleVortex(ctx, w, h, config, theme, physics, energy);
+      break;
+    case 'kinetic-type':
+    default:
+      renderKineticTypeWarp(ctx, w, h, config, theme, physics, energy);
+      break;
   }
 
-  // Subtle 35mm print-editorial film-grain texture overlay
-  if (grainPattern) {
+  // Adjustable Film Grain & Atmospheric Accent Glow
+  const grainNorm = (config.grainGlow ?? 45) / 100;
+  if (grainNorm > 0.01) {
+    // Subtle radial atmospheric glow in active theme accent
+    const grad = ctx.createRadialGradient(
+      w * 0.5,
+      h * 0.5,
+      Math.min(w, h) * 0.08,
+      w * 0.5,
+      h * 0.5,
+      Math.max(w, h) * 0.72
+    );
+    grad.addColorStop(0, theme.accentGlow);
+    grad.addColorStop(1, 'transparent');
     ctx.save();
-    ctx.globalCompositeOperation = theme.inverted ? 'multiply' : 'overlay';
-    ctx.globalAlpha = theme.inverted ? 0.12 : 0.24;
-    ctx.fillStyle = grainPattern;
-    const jx = Math.sin(physics.time * 47.3) * 10;
-    const jy = Math.cos(physics.time * 39.1) * 10;
-    ctx.translate(jx, jy);
-    ctx.fillRect(-24, -24, w + 48, h + 48);
+    ctx.globalAlpha = grainNorm * (0.28 + energy.bass * 0.35);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
     ctx.restore();
+
+    // 35mm silver-halide grain overlay
+    if (grainPattern) {
+      ctx.save();
+      ctx.globalCompositeOperation = theme.inverted ? 'multiply' : 'overlay';
+      ctx.globalAlpha = (theme.inverted ? 0.24 : 0.42) * grainNorm;
+      ctx.fillStyle = grainPattern;
+      const jx = Math.sin(physics.time * 47.3) * 10;
+      const jy = Math.cos(physics.time * 39.1) * 10;
+      ctx.translate(jx, jy);
+      ctx.fillRect(-24, -24, w + 48, h + 48);
+      ctx.restore();
+    }
   }
 
   ctx.restore();
@@ -943,110 +1320,245 @@ function renderMasterStage(ctx, w, h, config, theme, physics, audio, grainPatter
 
 /**
  * ============================================================================
- * PROCEDURAL WEB AUDIO SYNTHESIZER HOOK (90–150 BPM DARK ELECTRONIC PULSE)
- * Off by default; feeds real-time FFT + envelope energy directly into refs.
+ * 4-TRACK 16-STEP WEB AUDIO GROOVE ENGINE (PRECISE LOOKAHEAD SCHEDULER)
  * ============================================================================
  */
-function useProceduralSynth(enabled, bpm, isPlaying) {
+function useFourTrackGrooveEngine(enabled, bpm, grooveId, trackMutes, onStepChange) {
   const audioCtxRef = useRef(null);
   const analyserRef = useRef(null);
   const streamDestRef = useRef(null);
-  const timerRef = useRef(null);
+  const schedulerTimerRef = useRef(null);
+  const nextNoteTimeRef = useRef(0);
+  const current16thStepRef = useRef(0);
+  const noiseBufferRef = useRef(null);
+
   const energyRef = useRef({
     bass: 0,
     mid: 0,
-    high: 0,
+    treble: 0,
     freqBins: new Uint8Array(64)
   });
 
-  const triggerStep = useCallback((step, currentBpm) => {
-    const ctx = audioCtxRef.current;
-    const analyser = analyserRef.current;
-    if (!ctx || ctx.state !== 'running' || !analyser) return;
+  const paramsRef = useRef({ bpm, grooveId, trackMutes, onStepChange });
+  paramsRef.current = { bpm, grooveId, trackMutes, onStepChange };
 
-    const now = ctx.currentTime;
-    const stepDur = 60 / currentBpm / 4;
+  // Synthesize individual instrument voices at exact Web Audio timestamp `t`
+  const scheduleVoice = useCallback((ctx, analyser, stepIndex, t) => {
+    const { bpm: curBpm, grooveId: curGrooveId, trackMutes: mutes } = paramsRef.current;
+    const groove = SYNTH_GROOVES.find((g) => g.id === curGrooveId) || SYNTH_GROOVES[0];
+    const stepDur = 60 / curBpm / 4;
 
-    // 1. Minimal Sub-Bass Kick on quarter notes (0, 4, 8, 12)
-    if (step % 4 === 0) {
+    // Ensure reusable white-noise buffer for hi-hats & snares
+    if (!noiseBufferRef.current) {
+      const len = Math.floor(ctx.sampleRate * 0.25);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      noiseBufferRef.current = buf;
+    }
+
+    // 1. KICK (and snare/clap layer when kickSteps[step] === 2)
+    const kickTrig = groove.kickSteps[stepIndex];
+    if (kickTrig > 0 && !mutes.kick) {
       energyRef.current.bass = 1.0;
+
+      // Sub-kick body
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(125, now);
-      osc.frequency.exponentialRampToValueAtTime(44, now + 0.06);
-      osc.frequency.exponentialRampToValueAtTime(31, now + 0.32);
+      osc.frequency.setValueAtTime(138, t);
+      osc.frequency.exponentialRampToValueAtTime(46, t + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(30, t + 0.3);
 
-      gain.gain.setValueAtTime(0.58, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      gain.gain.setValueAtTime(0.62, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
 
       osc.connect(gain);
       gain.connect(analyser);
-      osc.start(now);
-      osc.stop(now + 0.37);
+      osc.start(t);
+      osc.stop(t + 0.35);
+
+      // Industrial / Acid snare/clap snap on step value 2
+      if (kickTrig === 2 && noiseBufferRef.current) {
+        energyRef.current.mid = Math.max(energyRef.current.mid, 0.9);
+        const snareSrc = ctx.createBufferSource();
+        snareSrc.buffer = noiseBufferRef.current;
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1650, t);
+        bp.Q.setValueAtTime(1.4, t);
+
+        const sGain = ctx.createGain();
+        sGain.gain.setValueAtTime(0.28, t);
+        sGain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+
+        snareSrc.connect(bp);
+        bp.connect(sGain);
+        sGain.connect(analyser);
+        snareSrc.start(t);
+        snareSrc.stop(t + 0.17);
+      }
     }
 
-    // 2. Hypnotic Filtered Analog Acid/Bass Pulse on syncopated steps
-    if (step % 4 === 2 || step === 7 || step === 14) {
-      energyRef.current.mid = 0.85;
-      const bassOsc = ctx.createOscillator();
+    // 2. BASS (Rolling minor / squelchy 303 / FM growl)
+    const bassFreq = groove.bassNotes[stepIndex];
+    const bassGate = groove.bassGates[stepIndex];
+    if (bassFreq > 0 && bassGate > 0 && !mutes.bass) {
+      energyRef.current.mid = Math.max(energyRef.current.mid, 0.85);
+      const osc = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
-      const notes = [55, 55, 65.41, 49.0]; // A1, A1, C2, G1
-      const freq = notes[(step >> 2) % notes.length];
-
-      bassOsc.type = 'sawtooth';
-      bassOsc.frequency.setValueAtTime(freq, now);
+      const isAcid = curGrooveId === 'acid-303';
+      osc.type = isAcid ? 'sawtooth' : curGrooveId === 'deep-ambient' ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(bassFreq, t);
 
       filter.type = 'lowpass';
-      filter.Q.setValueAtTime(6.5, now);
-      filter.frequency.setValueAtTime(140, now);
-      filter.frequency.exponentialRampToValueAtTime(520, now + stepDur * 0.45);
-      filter.frequency.exponentialRampToValueAtTime(120, now + stepDur * 1.4);
+      filter.Q.setValueAtTime(isAcid ? 11.5 : 5.5, t);
+      const cutoffPeak = isAcid ? 1350 : curGrooveId === 'industrial-break' ? 780 : 480;
+      filter.frequency.setValueAtTime(110, t);
+      filter.frequency.exponentialRampToValueAtTime(cutoffPeak, t + stepDur * 0.35);
+      filter.frequency.exponentialRampToValueAtTime(115, t + stepDur * 1.35);
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + stepDur * 1.5);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(isAcid ? 0.24 : 0.28, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + stepDur * 1.4);
 
-      bassOsc.connect(filter);
+      osc.connect(filter);
       filter.connect(gain);
       gain.connect(analyser);
-
-      bassOsc.start(now);
-      bassOsc.stop(now + stepDur * 1.55);
+      osc.start(t);
+      osc.stop(t + stepDur * 1.45);
     }
 
-    // 3. Crisp Percussive Metallic Click / Hat on off-beats
-    if (step % 2 === 1) {
-      energyRef.current.high = step % 4 === 2 ? 0.9 : 0.45;
-      const bufLen = Math.floor(ctx.sampleRate * 0.04);
-      const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-      const ch = buf.getChannelData(0);
-      for (let i = 0; i < bufLen; i++) {
-        ch[i] = Math.random() * 2 - 1;
-      }
+    // 3. HATS (Closed metallic ticks + open off-beat hats)
+    const hatTrig = groove.hatSteps[stepIndex];
+    if (hatTrig > 0 && !mutes.hats && noiseBufferRef.current) {
+      energyRef.current.treble = Math.max(
+        energyRef.current.treble,
+        hatTrig === 2 ? 0.95 : 0.55
+      );
       const src = ctx.createBufferSource();
-      src.buffer = buf;
+      src.buffer = noiseBufferRef.current;
 
       const hp = ctx.createBiquadFilter();
       hp.type = 'highpass';
-      hp.frequency.setValueAtTime(6800, now);
+      hp.frequency.setValueAtTime(hatTrig === 2 ? 6200 : 8200, t);
 
+      const dur = hatTrig === 2 ? 0.14 : 0.038;
       const g = ctx.createGain();
-      g.gain.setValueAtTime(step % 4 === 2 ? 0.09 : 0.04, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+      g.gain.setValueAtTime(hatTrig === 2 ? 0.14 : 0.065, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
       src.connect(hp);
       hp.connect(g);
       g.connect(analyser);
-      src.start(now);
+      src.start(t);
+      src.stop(t + dur + 0.01);
+    }
+
+    // 4. SYNTH (Dark minor stabs / polyphonic chords / ambient pads)
+    const chord = groove.synthChords[stepIndex];
+    if (chord && !mutes.synth) {
+      energyRef.current.mid = Math.max(energyRef.current.mid, 0.8);
+      energyRef.current.treble = Math.max(energyRef.current.treble, 0.72);
+
+      const chordDur = curGrooveId === 'deep-ambient' ? stepDur * 3.8 : stepDur * 1.8;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.Q.setValueAtTime(3.2, t);
+      filter.frequency.setValueAtTime(320, t);
+      filter.frequency.exponentialRampToValueAtTime(1650, t + chordDur * 0.3);
+      filter.frequency.exponentialRampToValueAtTime(280, t + chordDur);
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.001, t);
+      masterGain.gain.linearRampToValueAtTime(0.11, t + 0.03);
+      masterGain.gain.exponentialRampToValueAtTime(0.001, t + chordDur);
+
+      filter.connect(masterGain);
+      masterGain.connect(analyser);
+
+      chord.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        osc.detune.setValueAtTime((idx - 1) * 7, t);
+        osc.connect(filter);
+        osc.start(t);
+        osc.stop(t + chordDur + 0.02);
+      });
     }
   }, []);
 
+  // Immediate tactile preview trigger when clicking an unmuted track pad
+  const triggerTrackPreview = useCallback((trackName) => {
+    const ctx = audioCtxRef.current;
+    const analyser = analyserRef.current;
+    if (!ctx || !analyser) return;
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    const now = ctx.currentTime;
+
+    if (trackName === 'kick') {
+      energyRef.current.bass = 1.0;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.25);
+      g.gain.setValueAtTime(0.55, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.connect(g);
+      g.connect(analyser);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    } else if (trackName === 'bass') {
+      energyRef.current.mid = 0.9;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(65.41, now);
+      g.gain.setValueAtTime(0.24, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.connect(g);
+      g.connect(analyser);
+      osc.start(now);
+      osc.stop(now + 0.23);
+    } else if (trackName === 'hats' && noiseBufferRef.current) {
+      energyRef.current.treble = 0.9;
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBufferRef.current;
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(7200, now);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      src.connect(hp);
+      hp.connect(g);
+      g.connect(analyser);
+      src.start(now);
+      src.stop(now + 0.09);
+    } else if (trackName === 'synth') {
+      energyRef.current.treble = 0.85;
+      [220, 261.63, 329.63].forEach((f) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(g);
+        g.connect(analyser);
+        osc.start(now);
+        osc.stop(now + 0.33);
+      });
+    }
+  }, []);
+
+  // Lookahead scheduler lifecycle
   useEffect(() => {
-    const active = enabled && isPlaying;
-    if (active) {
+    if (enabled) {
       if (!audioCtxRef.current) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
@@ -1071,61 +1583,101 @@ function useProceduralSynth(enabled, bpm, isPlaying) {
       }
 
       const ctx = audioCtxRef.current;
-      if (ctx && ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
-      }
+      if (ctx) {
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        nextNoteTimeRef.current = ctx.currentTime + 0.03;
+        current16thStepRef.current = 0;
 
-      let step = 0;
-      triggerStep(step, bpm);
-      const stepMs = (60 / bpm / 4) * 1000;
-      timerRef.current = window.setInterval(() => {
-        step = (step + 1) % 16;
-        triggerStep(step, bpm);
-      }, stepMs);
-    } else if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
+        const lookaheadMs = 25;
+        const scheduleAheadSec = 0.1;
+
+        schedulerTimerRef.current = window.setInterval(() => {
+          if (!audioCtxRef.current || audioCtxRef.current.state !== 'running') return;
+          const curCtx = audioCtxRef.current;
+          while (nextNoteTimeRef.current < curCtx.currentTime + scheduleAheadSec) {
+            const step = current16thStepRef.current;
+            scheduleVoice(curCtx, analyserRef.current, step, nextNoteTimeRef.current);
+            paramsRef.current.onStepChange?.(step);
+
+            const secPer16th = 60 / paramsRef.current.bpm / 4;
+            nextNoteTimeRef.current += secPer16th;
+            current16thStepRef.current = (step + 1) % 16;
+          }
+        }, lookaheadMs);
+      }
+    } else {
+      if (schedulerTimerRef.current) {
+        clearInterval(schedulerTimerRef.current);
+        schedulerTimerRef.current = null;
+      }
+      paramsRef.current.onStepChange?.(-1);
     }
 
     return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-        timerRef.current = null;
+      if (schedulerTimerRef.current) {
+        clearInterval(schedulerTimerRef.current);
+        schedulerTimerRef.current = null;
       }
     };
-  }, [enabled, bpm, isPlaying, triggerStep]);
+  }, [enabled, scheduleVoice]);
 
-  // Sample analyser & decay energy smoothly every frame
-  const sampleAudioFrame = useCallback(
-    (time) => {
+  // Hybrid Energy Sampler: Always returns lively, non-zero energy from Frame 1
+  const sampleHybridEnergy = useCallback(
+    (time, currentBpm) => {
       const e = energyRef.current;
-      if (enabled && analyserRef.current && audioCtxRef.current?.state === 'running') {
+      const beatPhase = (time * (currentBpm / 60)) % 1;
+      const idleBass = Math.pow(1 - beatPhase, 3.2) * 0.45;
+      const idleMid = (Math.sin(time * (currentBpm / 30) * Math.PI) * 0.5 + 0.5) * 0.32;
+      const idleTreble =
+        (Math.cos(time * (currentBpm / 15) * Math.PI + 0.7) * 0.5 + 0.5) * 0.25;
+
+      const audioActive =
+        enabled && analyserRef.current && audioCtxRef.current?.state === 'running';
+
+      if (audioActive) {
         analyserRef.current.getByteFrequencyData(e.freqBins);
-        e.bass *= 0.88;
-        e.mid *= 0.88;
-        e.high *= 0.85;
-      } else {
-        // Gentle silent pulse synced to BPM so visuals stay alive even when muted
-        const beatPhase = (time * (bpm / 60)) % 1;
-        e.bass = Math.pow(1 - beatPhase, 4) * 0.22;
-        e.mid = Math.pow(Math.sin(beatPhase * Math.PI), 2) * 0.12;
-        e.high = 0;
-        e.freqBins.fill(0);
+        e.bass *= 0.87;
+        e.mid *= 0.87;
+        e.treble *= 0.84;
+
+        return {
+          bass: Math.max(e.bass, idleBass * 0.35),
+          mid: Math.max(e.mid, idleMid * 0.35),
+          treble: Math.max(e.treble, idleTreble * 0.35),
+          freqBins: e.freqBins
+        };
       }
-      return e;
+
+      // Synthetic procedural FFT spectrum when audio is OFF so bars & waves stay rich
+      for (let i = 0; i < e.freqBins.length; i++) {
+        const norm = i / e.freqBins.length;
+        const val =
+          (Math.sin(time * 4.2 + i * 0.45) * 0.5 + 0.5) * (1 - norm * 0.65) * 140 * idleBass +
+          28;
+        e.freqBins[i] = Math.min(255, Math.max(0, Math.round(val)));
+      }
+
+      return {
+        bass: idleBass,
+        mid: idleMid,
+        treble: idleTreble,
+        freqBins: e.freqBins
+      };
     },
-    [enabled, bpm]
+    [enabled]
   );
 
-  return { sampleAudioFrame, streamDestRef };
+  return { sampleHybridEnergy, streamDestRef, triggerTrackPreview };
 }
 
 /**
  * ============================================================================
- * CUSTOM GEOMETRIC KAGESTUDIO LOGO MARK
+ * CUSTOM GEOMETRIC KAGESTUDIO LOGO MARK (DYNAMIC THEME ACCENT)
  * ============================================================================
  */
-function KageGeometricMark() {
+function KageGeometricMark({ accent }) {
   return (
     <svg
       width="24"
@@ -1137,7 +1689,7 @@ function KageGeometricMark() {
     >
       <rect x="2" y="2" width="24" height="24" stroke="#F4F4F0" strokeWidth="1.8" fill="#050505" />
       <circle cx="14" cy="14" r="6.5" stroke="rgba(244,244,240,0.35)" strokeWidth="1.2" />
-      <line x1="22" y1="6" x2="6" y2="22" stroke="#DC2626" strokeWidth="2.4" />
+      <line x1="22" y1="6" x2="6" y2="22" stroke={accent} strokeWidth="2.5" />
       <rect x="12.5" y="12.5" width="3" height="3" fill="#F4F4F0" />
     </svg>
   );
@@ -1148,44 +1700,50 @@ function KageGeometricMark() {
  * EXPORT JSX MODAL
  * ============================================================================
  */
-function ExportJSXModal({ isOpen, onClose, config }) {
+function ExportJSXModal({ isOpen, onClose, config, activeTheme }) {
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
 
   const exportedCode = `import React, { useEffect, useRef } from 'react';
 
-// KageStudio — Kinetic Typography & Optical Brutalist Poster Component
-export function KageBrutalistPoster({
+// KageStudio — Audiovisual Kinetic Typography & Optical Brutalist Component
+export function KageAudiovisualStage({
   headline = "${config.headline}",
   subLabel = "${config.subLabel}",
-  mode = "${config.mode}", // "kinetic-type" | "halftone-matrix" | "brutalist-grid" | "oscilloscope"
+  mode = "${config.mode}", // "kinetic-type" | "halftone-matrix" | "brutalist-grid" | "oscilloscope-3d" | "particle-vortex"
+  physicsPreset = "${config.physicsPreset}",
   theme = "${config.themeId}",
-  aspectRatio = "${config.aspectRatio}", // "16:9" | "4:5"
+  accentColor = "${activeTheme.accent}",
+  aspectRatio = "${config.aspectRatio}",
   warpIntensity = ${config.warpIntensity},
+  grainGlow = ${config.grainGlow},
   bpm = ${config.bpm}
 }) {
   const canvasRef = useRef(null);
-  const physicsRef = useRef({ time: 0, mx: 0, my: 0, vx: 0, vy: 0, ripples: [] });
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let rafId;
     const render = (now) => {
-      physicsRef.current.time = now * 0.001;
+      const t = now * 0.001;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      const targetW = Math.floor(rect.width * dpr);
+      const targetH = Math.floor(rect.height * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // High-DPI kinetic typography & optical geometry draw pass
+      // High-DPI kinetic render loop synced at 60fps
       rafId = requestAnimationFrame(render);
     };
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
-  }, [headline, subLabel, mode, theme, aspectRatio, warpIntensity, bpm]);
+  }, [headline, subLabel, mode, physicsPreset, theme, accentColor, aspectRatio, warpIntensity, grainGlow, bpm]);
 
   return (
     <div className="relative w-full h-full bg-[#050505] overflow-hidden">
@@ -1205,16 +1763,21 @@ export function KageBrutalistPoster({
       <div className="w-full max-w-2xl bg-[#090909] border border-white/20 text-[#F4F4F0] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/15 bg-[#050505]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#DC2626]" />
+            <span className="w-2 h-2" style={{ backgroundColor: activeTheme.accent }} />
             <span className="font-mono text-xs tracking-[0.18em] uppercase">
-              EXPORT // &lt;KageBrutalistPoster /&gt; JSX
+              EXPORT // &lt;KageAudiovisualStage /&gt; JSX
             </span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleCopy}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#161616] hover:bg-[#DC2626] text-[#F4F4F0] border border-white/15 text-[11px] font-mono uppercase tracking-wider transition-colors"
+              style={
+                copied
+                  ? { backgroundColor: activeTheme.accent, color: activeTheme.accentContrast }
+                  : undefined
+              }
+              className="flex items-center gap-1.5 px-2.5 py-1 bg-[#161616] text-[#F4F4F0] border border-white/15 text-[11px] font-mono uppercase tracking-wider transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
               {copied ? 'COPIED' : 'COPY JSX'}
@@ -1238,19 +1801,29 @@ export function KageBrutalistPoster({
 
 /**
  * ============================================================================
- * MAIN APPLICATION: KageStudio — Kinetic Typography & Optical Brutalist Lab
+ * MAIN APPLICATION: KageStudio — Audiovisual Kinetic & Optical Brutalist Lab
  * ============================================================================
  */
 export default function App() {
-  // Persisted Mode & Theme in localStorage
+  // Persisted Mode, Groove & Theme in localStorage
   const [mode, setMode] = useState(() => {
     try {
       const saved = localStorage.getItem('kagestudio_visual_mode');
       if (saved && VISUAL_MODES.some((m) => m.id === saved)) return saved;
     } catch {
-      // Ignore storage errors
+      // Ignore
     }
     return 'kinetic-type';
+  });
+
+  const [grooveId, setGrooveId] = useState(() => {
+    try {
+      const saved = localStorage.getItem('kagestudio_synth_groove');
+      if (saved && SYNTH_GROOVES.some((g) => g.id === saved)) return saved;
+    } catch {
+      // Ignore
+    }
+    return 'berlin-techno';
   });
 
   const [themeId, setThemeId] = useState(() => {
@@ -1258,32 +1831,40 @@ export default function App() {
       const saved = localStorage.getItem('kagestudio_editorial_theme');
       if (saved && EDITORIAL_THEMES.some((t) => t.id === saved)) return saved;
     } catch {
-      // Ignore storage errors
+      // Ignore
     }
     return 'obsidian-crimson';
   });
 
-  // Studio Creative Parameters
+  // Studio Parameters
   const [headline, setHeadline] = useState('KAGE STUDIO');
-  const [subLabel, setSubLabel] = useState('OPTICAL KINETIC LAB // 02');
-  const [aspectRatio, setAspectRatio] = useState('16:9'); // '16:9' | '4:5'
-  const [warpIntensity, setWarpIntensity] = useState(65);
+  const [subLabel, setSubLabel] = useState('AUDIOVISUAL KINETIC LAB');
+  const [physicsPreset, setPhysicsPreset] = useState('wave-ripple');
+  const [aspectRatio, setAspectRatio] = useState('16:9');
+  const [warpIntensity, setWarpIntensity] = useState(75);
+  const [grainGlow, setGrainGlow] = useState(45);
   const [bpm, setBpm] = useState(128);
 
-  // Studio UI State
+  // Audio & UI Controls
   const [synthEnabled, setSynthEnabled] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [autoMotion, setAutoMotion] = useState(true);
+  const [trackMutes, setTrackMutes] = useState({
+    kick: false,
+    bass: false,
+    hats: false,
+    synth: false
+  });
+  const [activeBeatStep, setActiveBeatStep] = useState(-1);
   const [hideHud, setHideHud] = useState(false);
   const [dockExpanded, setDockExpanded] = useState(true);
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
 
-  // Refs for Decoupled 60fps Engine
+  // Refs for Zero-Flicker 60fps Canvas Loop
   const stageWrapperRef = useRef(null);
   const canvasRef = useRef(null);
   const grainPatternRef = useRef(null);
-  const mediaRecorderRef = useRef(null);
   const recordedChunksRef = useRef([]);
 
   const physicsRef = useRef({
@@ -1293,15 +1874,19 @@ export default function App() {
     my: 0,
     targetMx: 0,
     targetMy: 0,
+    effX: 0,
+    effY: 0,
     vx: 0,
     vy: 0,
     isHovering: false,
     ripples: [],
     glyphSprings: new Map(),
-    gridInverted: false
+    gridInverted: false,
+    particles: createVortexParticles(940),
+    freqBins: new Uint8Array(64)
   });
 
-  // Persist active mode & theme
+  // Persist mode, groove, and theme
   useEffect(() => {
     try {
       localStorage.setItem('kagestudio_visual_mode', mode);
@@ -1312,13 +1897,20 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem('kagestudio_synth_groove', grooveId);
+    } catch {
+      // Ignore
+    }
+  }, [grooveId]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem('kagestudio_editorial_theme', themeId);
     } catch {
       // Ignore
     }
   }, [themeId]);
 
-  // Escape key closes modal
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape' && exportModalOpen) setExportModalOpen(false);
@@ -1327,7 +1919,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, [exportModalOpen]);
 
-  // Generate 35mm film grain texture once on mount
+  // Generate 35mm film-grain texture once on mount
   useEffect(() => {
     grainPatternRef.current = createFilmGrainPattern(256);
   }, []);
@@ -1339,36 +1931,44 @@ export default function App() {
     }, 2600);
   }, []);
 
-  // Procedural Web Audio Synthesizer
-  const { sampleAudioFrame, streamDestRef } = useProceduralSynth(synthEnabled, bpm, isPlaying);
+  // 4-Track 16-Step Web Audio Groove Engine
+  const { sampleHybridEnergy, streamDestRef, triggerTrackPreview } = useFourTrackGrooveEngine(
+    synthEnabled,
+    bpm,
+    grooveId,
+    trackMutes,
+    setActiveBeatStep
+  );
 
-  // Bundle config into a ref so 60fps RAF loop reads latest values with zero re-binds
+  const activeTheme =
+    EDITORIAL_THEMES.find((t) => t.id === themeId) || EDITORIAL_THEMES[0];
+
   const config = {
     mode,
     themeId,
     headline,
     subLabel,
+    physicsPreset,
     aspectRatio,
     warpIntensity,
-    bpm
+    grainGlow,
+    bpm,
+    autoMotion,
+    hideHud
   };
   const configRef = useRef(config);
   configRef.current = config;
 
-  const isPlayingRef = useRef(isPlaying);
-  isPlayingRef.current = isPlaying;
-
-  // Responsive High-DPI Canvas Sizing (maintains 16:9 or 4:5 cleanly inside viewport)
-  const updateCanvasSize = useCallback(() => {
+  // Synchronized Canvas Sizing Helper (prevents any blank frames on resize/aspect change)
+  const syncCanvasDimensions = useCallback(() => {
     const wrapper = stageWrapperRef.current;
     const canvas = canvasRef.current;
-    if (!wrapper || !canvas) return;
+    if (!wrapper || !canvas) return { logicalW: 0, logicalH: 0, dpr: 1 };
 
     const rect = wrapper.getBoundingClientRect();
-    const padX = hideHud ? 16 : 24;
-    const padY = hideHud ? 16 : 24;
-    const availW = Math.max(240, rect.width - padX);
-    const availH = Math.max(200, rect.height - padY);
+    const pad = configRef.current.hideHud ? 16 : 24;
+    const availW = Math.max(240, rect.width - pad);
+    const availH = Math.max(200, rect.height - pad);
 
     const ratio = configRef.current.aspectRatio === '4:5' ? 4 / 5 : 16 / 9;
     let cssW = availW;
@@ -1379,25 +1979,35 @@ export default function App() {
       cssW = cssH * ratio;
     }
 
+    const logicalW = Math.max(240, Math.floor(cssW));
+    const logicalH = Math.max(200, Math.floor(cssH));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.style.width = `${Math.floor(cssW)}px`;
-    canvas.style.height = `${Math.floor(cssH)}px`;
-    canvas.width = Math.floor(cssW * dpr);
-    canvas.height = Math.floor(cssH * dpr);
-  }, [hideHud]);
+    const targetW = Math.floor(logicalW * dpr);
+    const targetH = Math.floor(logicalH * dpr);
 
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.style.width = `${logicalW}px`;
+      canvas.style.height = `${logicalH}px`;
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    return { logicalW, logicalH, dpr };
+  }, []);
+
+  // ResizeObserver ensures instant response to layout/viewport changes
   useEffect(() => {
-    updateCanvasSize();
-    const ro = new ResizeObserver(() => updateCanvasSize());
+    syncCanvasDimensions();
+    const ro = new ResizeObserver(() => syncCanvasDimensions());
     if (stageWrapperRef.current) ro.observe(stageWrapperRef.current);
-    window.addEventListener('resize', updateCanvasSize);
+    window.addEventListener('resize', syncCanvasDimensions);
     return () => {
       ro.disconnect();
-      window.removeEventListener('resize', updateCanvasSize);
+      window.removeEventListener('resize', syncCanvasDimensions);
     };
-  }, [updateCanvasSize, aspectRatio, hideHud]);
+  }, [syncCanvasDimensions, aspectRatio, hideHud]);
 
-  // Decoupled 60fps requestAnimationFrame Loop (zero React state updates per frame)
+  // Decoupled 60fps requestAnimationFrame Loop (renders immediately after sizing)
   useEffect(() => {
     let rafId;
 
@@ -1405,7 +2015,7 @@ export default function App() {
       const canvas = canvasRef.current;
       const p = physicsRef.current;
       const cfg = configRef.current;
-      const activeTheme =
+      const theme =
         EDITORIAL_THEMES.find((t) => t.id === cfg.themeId) || EDITORIAL_THEMES[0];
 
       if (p.lastFrameTime === null) {
@@ -1413,42 +2023,52 @@ export default function App() {
       }
       const dt = Math.min(0.08, (now - p.lastFrameTime) / 1000);
       p.lastFrameTime = now;
+      p.time += dt;
 
-      if (isPlayingRef.current) {
-        p.time += dt;
-      }
+      const { logicalW, logicalH, dpr } = syncCanvasDimensions();
 
-      // Smooth spring-damped cursor tracking & velocity computation
-      const prevMx = p.mx;
-      const prevMy = p.my;
-      p.mx += (p.targetMx - p.mx) * 0.22;
-      p.my += (p.targetMy - p.my) * 0.22;
-      p.vx = (p.mx - prevMx) / Math.max(dt, 0.008);
-      p.vy = (p.my - prevMy) / Math.max(dt, 0.008);
+      if (canvas && logicalW > 0 && logicalH > 0) {
+        // Compute effective focal point: live mouse cursor when hovering, or smooth Auto-Motion Lissajous orbit
+        if (p.isHovering) {
+          p.mx += (p.targetMx - p.mx) * 0.22;
+          p.my += (p.targetMy - p.my) * 0.22;
+        } else if (cfg.autoMotion) {
+          const autoX =
+            logicalW * 0.5 + Math.cos(p.time * 0.85) * (logicalW * 0.28);
+          const autoY =
+            logicalH * 0.5 + Math.sin(p.time * 1.15) * (logicalH * 0.24);
+          p.mx += (autoX - p.mx) * 0.08;
+          p.my += (autoY - p.my) * 0.08;
+        } else {
+          p.mx += (logicalW * 0.5 - p.mx) * 0.08;
+          p.my += (logicalH * 0.5 - p.my) * 0.08;
+        }
 
-      // Prune expired shockwaves
-      if (p.ripples.length > 0) {
-        p.ripples = p.ripples.filter((r) => p.time - r.birth <= 1.85);
-      }
+        const prevEffX = p.effX || p.mx;
+        const prevEffY = p.effY || p.my;
+        p.effX = p.mx;
+        p.effY = p.my;
+        p.vx = (p.effX - prevEffX) / Math.max(dt, 0.008);
+        p.vy = (p.effY - prevEffY) / Math.max(dt, 0.008);
 
-      if (canvas) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const logicalW = canvas.width / dpr;
-        const logicalH = canvas.height / dpr;
+        if (p.ripples.length > 0) {
+          p.ripples = p.ripples.filter((r) => p.time - r.birth <= 1.85);
+        }
 
-        if (logicalW > 0 && logicalH > 0) {
-          const ctx = canvas.getContext('2d');
+        const energy = sampleHybridEnergy(p.time, cfg.bpm);
+        p.freqBins = energy.freqBins;
+
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          const audio = sampleAudioFrame(p.time);
-
           renderMasterStage(
             ctx,
             logicalW,
             logicalH,
             cfg,
-            activeTheme,
+            theme,
             p,
-            audio,
+            energy,
             grainPatternRef.current
           );
         }
@@ -1459,9 +2079,9 @@ export default function App() {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [sampleAudioFrame]);
+  }, [syncCanvasDimensions, sampleHybridEnergy]);
 
-  // Pointer & Touch Interactions on Canvas
+  // Pointer & Touch Interactions
   const updatePointerCoords = (clientX, clientY) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
@@ -1491,9 +2111,7 @@ export default function App() {
       birth: p.time,
       strength: 1.0
     });
-    if (p.ripples.length > 6) {
-      p.ripples.shift();
-    }
+    if (p.ripples.length > 6) p.ripples.shift();
     if (configRef.current.mode === 'brutalist-grid') {
       p.gridInverted = !p.gridInverted;
     }
@@ -1505,7 +2123,18 @@ export default function App() {
     }
   };
 
-  // Reset glyph springs & shockwaves
+  // Toggle Live Track Mute/Trigger Pad
+  const handleToggleTrack = (trackKey) => {
+    setTrackMutes((prev) => {
+      const nextMuted = !prev[trackKey];
+      if (!nextMuted && synthEnabled) {
+        triggerTrackPreview(trackKey);
+      }
+      return { ...prev, [trackKey]: nextMuted };
+    });
+  };
+
+  // Reset Physics
   const handleResetPhysics = () => {
     const p = physicsRef.current;
     p.ripples = [];
@@ -1516,7 +2145,7 @@ export default function App() {
     showToast('PHYSICS & SPRINGS RESET');
   };
 
-  // Save Crisp High-Res PNG of Current Frame
+  // Export High-Resolution PNG
   const handleSavePNG = () => {
     const [exportW, exportH] = aspectRatio === '4:5' ? [1440, 1800] : [1920, 1080];
     const offCanvas = document.createElement('canvas');
@@ -1525,25 +2154,22 @@ export default function App() {
     const ctx = offCanvas.getContext('2d');
     if (!ctx) return;
 
-    const activeTheme =
-      EDITORIAL_THEMES.find((t) => t.id === themeId) || EDITORIAL_THEMES[0];
     const p = physicsRef.current;
     const liveCanvas = canvasRef.current;
-    const scaleX = liveCanvas ? exportW / liveCanvas.clientWidth : 1;
-    const scaleY = liveCanvas ? exportH / liveCanvas.clientHeight : 1;
+    const scaleX = liveCanvas && liveCanvas.clientWidth > 0 ? exportW / liveCanvas.clientWidth : 1;
+    const scaleY = liveCanvas && liveCanvas.clientHeight > 0 ? exportH / liveCanvas.clientHeight : 1;
 
-    // Clone physics scaled to high-resolution export dimensions
     const scaledPhysics = {
       ...p,
-      mx: p.mx * scaleX,
-      my: p.my * scaleY,
+      effX: p.effX * scaleX,
+      effY: p.effY * scaleY,
       vx: p.vx * scaleX,
       vy: p.vy * scaleY,
       ripples: p.ripples.map((r) => ({ ...r, x: r.x * scaleX, y: r.y * scaleY })),
       glyphSprings: new Map()
     };
 
-    const audio = sampleAudioFrame(p.time);
+    const energy = sampleHybridEnergy(p.time, bpm);
     renderMasterStage(
       ctx,
       exportW,
@@ -1551,7 +2177,7 @@ export default function App() {
       configRef.current,
       activeTheme,
       scaledPhysics,
-      audio,
+      energy,
       grainPatternRef.current
     );
 
@@ -1562,22 +2188,20 @@ export default function App() {
     showToast(`SAVED ${exportW}×${exportH} PNG`);
   };
 
-  // Record 8-Second Seamless Loop (.webm)
+  // Record 8s Seamless Loop (.webm) including Web Audio stream if ON
   const handleRecord8sLoop = () => {
     const canvas = canvasRef.current;
     if (!canvas || isRecording) return;
 
     if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
-      showToast('WEBM RECORDING UNSUPPORTED IN THIS BROWSER');
+      showToast('WEBM CAPTURE UNSUPPORTED');
       return;
     }
 
     try {
-      setIsPlaying(true);
       const videoStream = canvas.captureStream(30);
       const tracks = [...videoStream.getVideoTracks()];
 
-      // Attach Web Audio synth stream if active
       if (synthEnabled && streamDestRef.current) {
         const audioTracks = streamDestRef.current.stream.getAudioTracks();
         if (audioTracks.length > 0) {
@@ -1586,11 +2210,7 @@ export default function App() {
       }
 
       const combinedStream = new MediaStream(tracks);
-      const mimeTypes = [
-        'video/webm;codecs=vp9',
-        'video/webm;codecs=vp8',
-        'video/webm'
-      ];
+      const mimeTypes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
       const supportedMime = mimeTypes.find((m) => MediaRecorder.isTypeSupported(m)) || '';
 
       const recorder = supportedMime
@@ -1599,9 +2219,7 @@ export default function App() {
 
       recordedChunksRef.current = [];
       recorder.ondataavailable = (ev) => {
-        if (ev.data && ev.data.size > 0) {
-          recordedChunksRef.current.push(ev.data);
-        }
+        if (ev.data && ev.data.size > 0) recordedChunksRef.current.push(ev.data);
       };
 
       recorder.onstop = () => {
@@ -1616,15 +2234,14 @@ export default function App() {
         showToast('8S LOOP (.WEBM) DOWNLOADED');
       };
 
-      mediaRecorderRef.current = recorder;
       setIsRecording(true);
       recorder.start(200);
-      showToast('RECORDING 8.0S MOTION LOOP...');
+      showToast(
+        synthEnabled ? 'RECORDING 8.0S VIDEO + AUDIO...' : 'RECORDING 8.0S MOTION LOOP...'
+      );
 
       setTimeout(() => {
-        if (recorder.state === 'recording') {
-          recorder.stop();
-        }
+        if (recorder.state === 'recording') recorder.stop();
       }, 8000);
     } catch {
       setIsRecording(false);
@@ -1632,30 +2249,25 @@ export default function App() {
     }
   };
 
-  const activeTheme =
-    EDITORIAL_THEMES.find((t) => t.id === themeId) || EDITORIAL_THEMES[0];
-
   return (
-    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-[#050505] text-[#F4F4F0] flex flex-col select-none">
+    <div
+      style={{ '--kage-accent': activeTheme.accent }}
+      className="fixed inset-0 w-screen h-screen overflow-hidden bg-[#050505] text-[#F4F4F0] flex flex-col select-none"
+    >
       {/* ====================================================================
-          TOP STUDIO BAR (MINIMAL SWISS BRUTALIST HEADER)
+          TOP STUDIO BAR (5 MODES + AUDIO VISUALIZER + AUTO-MOTION + EXPORTS)
       ==================================================================== */}
       {!hideHud ? (
         <header className="h-12 shrink-0 px-3 sm:px-4 border-b border-white/15 bg-[#050505]/95 backdrop-blur-md flex items-center justify-between gap-2 z-30">
           {/* Brand Logo */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <KageGeometricMark />
-            <div className="flex items-baseline gap-2">
-              <span className="font-bold tracking-[0.14em] text-xs sm:text-sm uppercase text-[#F4F4F0]">
-                KageStudio
-              </span>
-              <span className="hidden lg:inline font-mono text-[10px] tracking-[0.2em] text-[#F4F4F0]/45 uppercase">
-                OPTICAL LAB
-              </span>
-            </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <KageGeometricMark accent={activeTheme.accent} />
+            <span className="font-bold tracking-[0.14em] text-xs sm:text-sm uppercase text-[#F4F4F0]">
+              KageStudio
+            </span>
           </div>
 
-          {/* 4 Visual Mode Switcher Pills */}
+          {/* 5 Visual Mode Switcher Pills */}
           <nav className="flex items-center gap-1 overflow-x-auto no-scrollbar">
             {VISUAL_MODES.map((item) => {
               const active = mode === item.id;
@@ -1664,13 +2276,18 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => setMode(item.id)}
-                  className={`px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors whitespace-nowrap flex items-center gap-1.5 ${
+                  className={`px-2 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border transition-colors whitespace-nowrap flex items-center gap-1.5 ${
                     active
                       ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-bold'
                       : 'bg-[#0C0C0C] text-[#F4F4F0]/75 border-white/15 hover:border-white/40 hover:text-[#F4F4F0]'
                   }`}
                 >
-                  <span className={active ? 'text-[#DC2626]' : 'text-[#F4F4F0]/40'}>
+                  <span
+                    style={{
+                      color: active ? '#050505' : activeTheme.accent
+                    }}
+                    className="font-bold"
+                  >
                     {item.code}
                   </span>
                   <span>{item.label}</span>
@@ -1681,60 +2298,114 @@ export default function App() {
 
           {/* Right Studio Utility Toggles */}
           <div className="flex items-center gap-1.5 shrink-0">
-            {/* Synth Beat Audio Toggle */}
+            {/* Synth Audio ON/OFF with Live Mini Visualizer Bars */}
             <button
               type="button"
               onClick={() => setSynthEnabled((prev) => !prev)}
-              className={`px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider border transition-colors flex items-center gap-1.5 ${
+              style={
                 synthEnabled
-                  ? 'bg-[#DC2626] text-[#F4F4F0] border-[#DC2626] font-bold'
-                  : 'bg-[#0C0C0C] text-[#F4F4F0]/75 border-white/15 hover:border-white/40'
+                  ? {
+                      backgroundColor: activeTheme.accent,
+                      color: activeTheme.accentContrast,
+                      borderColor: activeTheme.accent
+                    }
+                  : undefined
+              }
+              className={`px-2.5 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border transition-colors flex items-center gap-1.5 ${
+                synthEnabled
+                  ? 'font-bold'
+                  : 'bg-[#0C0C0C] text-[#F4F4F0]/80 border-white/15 hover:border-white/40'
               }`}
-              title="Toggle Procedural Dark-Electronic Sub-Bass & Pulse Synth"
+              title="Toggle 4-Track 16-Step Electronic Groove Engine"
             >
               {synthEnabled ? (
                 <Volume2 className="w-3.5 h-3.5" />
               ) : (
                 <VolumeX className="w-3.5 h-3.5" />
               )}
-              <span className="hidden sm:inline">
-                Synth Beat: {synthEnabled ? 'ON' : 'OFF'}
+              <span className="hidden md:inline">
+                Synth Audio: {synthEnabled ? 'ON' : 'OFF'}
               </span>
+              {/* Live Mini Visualizer Bars */}
+              <span className="flex items-end gap-0.5 h-3 ml-0.5">
+                {[0, 1, 2].map((bar) => (
+                  <span
+                    key={bar}
+                    style={{
+                      backgroundColor: synthEnabled
+                        ? activeTheme.accentContrast
+                        : activeTheme.accent,
+                      height: synthEnabled
+                        ? `${35 + ((activeBeatStep + bar * 3) % 4) * 22}%`
+                        : '30%'
+                    }}
+                    className="w-0.5 transition-all duration-75"
+                  />
+                ))}
+              </span>
+            </button>
+
+            {/* Auto-Motion Toggle */}
+            <button
+              type="button"
+              onClick={() => setAutoMotion((prev) => !prev)}
+              style={
+                autoMotion
+                  ? {
+                      borderColor: activeTheme.accent,
+                      color: activeTheme.accent
+                    }
+                  : undefined
+              }
+              className={`px-2 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider border transition-colors flex items-center gap-1 ${
+                autoMotion
+                  ? 'bg-[#0E0E0E] font-bold'
+                  : 'bg-[#0C0C0C] text-[#F4F4F0]/60 border-white/15 hover:border-white/40'
+              }`}
+              title="Hands-free orbital kinetic physics"
+            >
+              <Activity className="w-3.5 h-3.5" />
+              <span className="hidden lg:inline">Auto-Motion</span>
             </button>
 
             {/* Hide HUD Toggle */}
             <button
               type="button"
               onClick={() => setHideHud(true)}
-              className="px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#0C0C0C] text-[#F4F4F0]/75 border border-white/15 hover:border-white/40 hover:text-[#F4F4F0] transition-colors flex items-center gap-1.5"
-              title="Hide Studio Controls (Full Gallery View)"
+              className="px-2 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider bg-[#0C0C0C] text-[#F4F4F0]/75 border border-white/15 hover:border-white/40 hover:text-[#F4F4F0] transition-colors flex items-center gap-1"
+              title="Hide Studio HUD"
             >
               <EyeOff className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Hide HUD</span>
+              <span className="hidden xl:inline">Hide HUD</span>
             </button>
 
             {/* Export JSX Modal Trigger */}
             <button
               type="button"
               onClick={() => setExportModalOpen(true)}
-              className="px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider bg-[#0C0C0C] text-[#F4F4F0]/85 border border-white/15 hover:border-[#DC2626] hover:text-[#F4F4F0] transition-colors flex items-center gap-1.5"
+              className="px-2 py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider bg-[#0C0C0C] text-[#F4F4F0]/85 border border-white/15 hover:border-white/45 transition-colors flex items-center gap-1"
             >
-              <Code2 className="w-3.5 h-3.5 text-[#DC2626]" />
+              <Code2 className="w-3.5 h-3.5" style={{ color: activeTheme.accent }} />
               <span className="hidden sm:inline">Export JSX</span>
             </button>
           </div>
         </header>
       ) : (
-        /* Minimal Floating Restore HUD Pill when HUD is hidden */
+        /* Floating Restore HUD Bar when HUD is hidden */
         <div className="fixed top-3 right-3 z-40 flex items-center gap-2">
           <button
             type="button"
             onClick={() => setSynthEnabled((prev) => !prev)}
-            className={`px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest border backdrop-blur-md flex items-center gap-1.5 ${
+            style={
               synthEnabled
-                ? 'bg-[#DC2626]/90 text-[#F4F4F0] border-[#DC2626]'
-                : 'bg-[#050505]/80 text-[#F4F4F0]/80 border-white/20 hover:border-white/50'
-            }`}
+                ? {
+                    backgroundColor: activeTheme.accent,
+                    color: activeTheme.accentContrast,
+                    borderColor: activeTheme.accent
+                  }
+                : undefined
+            }
+            className="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-widest border border-white/20 bg-[#050505]/85 backdrop-blur-md flex items-center gap-1.5"
           >
             {synthEnabled ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
             <span>{synthEnabled ? 'SYNTH ON' : 'SYNTH OFF'}</span>
@@ -1742,27 +2413,27 @@ export default function App() {
           <button
             type="button"
             onClick={() => setHideHud(false)}
-            className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest bg-[#050505]/85 text-[#F4F4F0] border border-white/25 hover:border-[#DC2626] backdrop-blur-md flex items-center gap-1.5"
+            className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-widest bg-[#050505]/85 text-[#F4F4F0] border border-white/25 backdrop-blur-md flex items-center gap-1.5"
           >
-            <Eye className="w-3.5 h-3.5 text-[#DC2626]" />
+            <Eye className="w-3.5 h-3.5" style={{ color: activeTheme.accent }} />
             <span>SHOW HUD</span>
           </button>
         </div>
       )}
 
       {/* ====================================================================
-          MAIN FULL-BLEED INTERACTIVE CANVAS STAGE (90%+ REAL ESTATE)
+          MAIN FULL-BLEED INTERACTIVE CANVAS STAGE
       ==================================================================== */}
       <main
         ref={stageWrapperRef}
         className="relative flex-1 w-full h-full flex items-center justify-center bg-[#030303] overflow-hidden"
       >
-        {/* Subtle studio alignment grid backdrop */}
+        {/* Subtle alignment dot grid */}
         <div
-          className="absolute inset-0 pointer-events-none opacity-25"
+          className="absolute inset-0 pointer-events-none opacity-20"
           style={{
             backgroundImage:
-              'radial-gradient(rgba(244, 244, 240, 0.16) 1px, transparent 1px)',
+              'radial-gradient(rgba(244, 244, 240, 0.18) 1px, transparent 1px)',
             backgroundSize: '24px 24px'
           }}
         />
@@ -1777,63 +2448,62 @@ export default function App() {
           className="relative z-10 block cursor-crosshair shadow-[0_0_60px_rgba(0,0,0,0.9)] border border-white/15"
         />
 
-        {/* Recording Indicator Badge */}
+        {/* Recording Badge */}
         {isRecording && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 bg-[#DC2626] text-[#F4F4F0] font-mono text-[11px] uppercase tracking-widest flex items-center gap-2 shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-white animate-ping" />
+          <div
+            style={{
+              backgroundColor: activeTheme.accent,
+              color: activeTheme.accentContrast
+            }}
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-widest flex items-center gap-2 shadow-lg"
+          >
+            <span className="w-2 h-2 rounded-full bg-current animate-ping" />
             <span>REC 8.0S LOOP (.WEBM)</span>
           </div>
         )}
 
-        {/* Inline Status Notification Pill */}
+        {/* Toast Status Pill */}
         {toastMsg && !isRecording && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 bg-[#0A0A0A]/95 border border-[#DC2626] text-[#F4F4F0] font-mono text-[10px] uppercase tracking-[0.2em] shadow-lg">
+          <div
+            style={{ borderColor: activeTheme.accent }}
+            className="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1 bg-[#0A0A0A]/95 border text-[#F4F4F0] font-mono text-[10px] uppercase tracking-[0.2em] shadow-lg"
+          >
             {toastMsg}
           </div>
         )}
 
         {/* ==================================================================
-            FLOATING COLLAPSIBLE TEENAGE ENGINEERING / STUDIO CONTROL DOCK
+            COMPACT LEFT CREATIVE & GROOVE CONTROL DOCK
         ================================================================== */}
         {!hideHud && (
-          <aside className="absolute left-3 bottom-3 z-30 w-[276px] sm:w-[292px] bg-[#080808]/92 backdrop-blur-md border border-white/20 shadow-2xl">
-            {/* Dock Header Bar */}
-            <div className="flex items-center justify-between px-3 py-2 border-b border-white/15 bg-[#050505]">
+          <aside className="absolute left-3 bottom-3 z-30 w-[290px] sm:w-[308px] max-h-[calc(100%-24px)] flex flex-col bg-[#080808]/92 backdrop-blur-md border border-white/20 shadow-2xl">
+            {/* Dock Header */}
+            <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-white/15 bg-[#050505]">
               <button
                 type="button"
                 onClick={() => setDockExpanded((prev) => !prev)}
-                className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#F4F4F0] hover:text-[#DC2626] transition-colors"
+                className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#F4F4F0]"
               >
-                <Sliders className="w-3.5 h-3.5 text-[#DC2626]" />
-                <span>LAB PARAMETERS</span>
+                <Sliders className="w-3.5 h-3.5" style={{ color: activeTheme.accent }} />
+                <span>STUDIO & GROOVE LAB</span>
                 <span className="text-[#F4F4F0]/40">{dockExpanded ? '[—]' : '[+]'}</span>
               </button>
 
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  className="p-1 border border-white/15 hover:border-white/45 text-[#F4F4F0]/80 hover:text-[#F4F4F0] transition-colors"
-                  title={isPlaying ? 'Pause Motion' : 'Resume Motion'}
-                >
-                  {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResetPhysics}
-                  className="p-1 border border-white/15 hover:border-[#DC2626] text-[#F4F4F0]/80 hover:text-[#DC2626] transition-colors"
-                  title="Reset Springs & Shockwaves"
-                >
-                  <RotateCcw className="w-3 h-3" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleResetPhysics}
+                className="p-1 border border-white/15 hover:border-white/45 text-[#F4F4F0]/80 hover:text-[#F4F4F0] transition-colors"
+                title="Reset Springs & Shockwaves"
+              >
+                <RotateCcw className="w-3 h-3" />
+              </button>
             </div>
 
-            {/* Collapsible Control Body */}
+            {/* Scrollable Drawer Body */}
             {dockExpanded && (
-              <div className="p-3 flex flex-col gap-2.5 text-xs">
-                {/* Headline & Sub-label Inputs */}
-                <div className="grid grid-cols-1 gap-2">
+              <div className="p-3 flex flex-col gap-2.5 text-xs overflow-y-auto">
+                {/* 1. Headline & Sub-label */}
+                <div className="grid grid-cols-1 gap-1.5">
                   <div>
                     <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4F4F0]/55 mb-1">
                       HEADLINE
@@ -1843,7 +2513,7 @@ export default function App() {
                       value={headline}
                       maxLength={22}
                       onChange={(e) => setHeadline(e.target.value)}
-                      className="w-full px-2.5 py-1.5 bg-[#040404] border border-white/15 focus:border-[#DC2626] focus:outline-none font-mono text-xs text-[#F4F4F0] uppercase tracking-wider"
+                      className="w-full px-2.5 py-1.5 bg-[#040404] border border-white/15 focus:border-white/50 focus:outline-none font-mono text-xs text-[#F4F4F0] uppercase tracking-wider"
                       placeholder="KAGE STUDIO"
                     />
                   </div>
@@ -1856,74 +2526,219 @@ export default function App() {
                       value={subLabel}
                       maxLength={36}
                       onChange={(e) => setSubLabel(e.target.value)}
-                      className="w-full px-2.5 py-1.5 bg-[#040404] border border-white/15 focus:border-[#DC2626] focus:outline-none font-mono text-[11px] text-[#F4F4F0]/90 uppercase tracking-wider"
-                      placeholder="OPTICAL KINETIC LAB // 02"
+                      className="w-full px-2.5 py-1.5 bg-[#040404] border border-white/15 focus:border-white/50 focus:outline-none font-mono text-[11px] text-[#F4F4F0]/90 uppercase tracking-wider"
+                      placeholder="AUDIOVISUAL KINETIC LAB"
                     />
                   </div>
                 </div>
 
-                {/* Aspect Ratio Switcher */}
+                {/* 2. Motion Physics Presets */}
                 <div>
                   <label className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4F4F0]/55 mb-1">
-                    STAGE FORMAT
+                    MOTION PHYSICS
                   </label>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {[
-                      { id: '16:9', label: 'Wide Stage (16:9)' },
-                      { id: '4:5', label: 'Editorial Poster (4:5)' }
-                    ].map((fmt) => (
-                      <button
-                        key={fmt.id}
-                        type="button"
-                        onClick={() => setAspectRatio(fmt.id)}
-                        className={`px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider border transition-colors ${
-                          aspectRatio === fmt.id
-                            ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-bold'
-                            : 'bg-[#050505] text-[#F4F4F0]/70 border-white/15 hover:border-white/40'
-                        }`}
-                      >
-                        {fmt.label}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-2 gap-1">
+                    {PHYSICS_PRESETS.map((preset) => {
+                      const active = physicsPreset === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => {
+                            setPhysicsPreset(preset.id);
+                            if (preset.id === 'vortex' && mode !== 'kinetic-type') {
+                              setMode('particle-vortex');
+                            }
+                          }}
+                          style={
+                            active
+                              ? {
+                                  backgroundColor: activeTheme.accent,
+                                  color: activeTheme.accentContrast,
+                                  borderColor: activeTheme.accent
+                                }
+                              : undefined
+                          }
+                          className={`px-2 py-1 text-[10px] font-mono uppercase tracking-wider border transition-colors ${
+                            active
+                              ? 'font-bold'
+                              : 'bg-[#050505] text-[#F4F4F0]/75 border-white/15 hover:border-white/40'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Distortion / Warp Intensity & BPM Sliders */}
-                <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+                {/* 3. 4-Track Electronic Groove Engine + Live Track Pads + 16-Step LED Strip */}
+                <div className="p-2 bg-[#050505] border border-white/15 flex flex-col gap-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4F4F0]/65 flex items-center gap-1">
+                      <Disc className="w-3 h-3" style={{ color: activeTheme.accent }} />
+                      <span>GROOVE ENGINE</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSynthEnabled((prev) => !prev)}
+                      style={
+                        synthEnabled
+                          ? { color: activeTheme.accent }
+                          : undefined
+                      }
+                      className="font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/50 hover:text-[#F4F4F0]"
+                    >
+                      {synthEnabled ? '● LIVE' : '○ CLICK TO ARM'}
+                    </button>
+                  </div>
+
+                  {/* Groove Selector */}
+                  <select
+                    value={grooveId}
+                    onChange={(e) => setGrooveId(e.target.value)}
+                    className="w-full px-2 py-1 bg-[#0B0B0B] border border-white/20 text-[11px] font-mono text-[#F4F4F0] focus:outline-none"
+                  >
+                    {SYNTH_GROOVES.map((g) => (
+                      <option key={g.id} value={g.id}>
+                        {g.name}
+                      </option>
+                    ))}
+                  </select>
+
+                  {/* 4 Interactive Live Track Mute/Trigger Pads */}
+                  <div className="grid grid-cols-4 gap-1">
+                    {(['kick', 'bass', 'hats', 'synth']).map((trk) => {
+                      const isMuted = trackMutes[trk];
+                      return (
+                        <button
+                          key={trk}
+                          type="button"
+                          onClick={() => handleToggleTrack(trk)}
+                          style={
+                            !isMuted
+                              ? {
+                                  borderColor: activeTheme.accent,
+                                  backgroundColor: 'rgba(255,255,255,0.06)',
+                                  color: '#F4F4F0'
+                                }
+                              : undefined
+                          }
+                          className={`py-1 text-[9px] font-mono font-bold uppercase tracking-wider border transition-colors flex items-center justify-center gap-1 ${
+                            isMuted
+                              ? 'bg-[#040404] border-white/10 text-[#F4F4F0]/30 line-through'
+                              : ''
+                          }`}
+                          title={`Toggle ${trk.toUpperCase()} track`}
+                        >
+                          <Zap
+                            className="w-2.5 h-2.5"
+                            style={{ color: isMuted ? 'transparent' : activeTheme.accent }}
+                          />
+                          <span>{trk}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* 16-Step Beat LED Strip */}
+                  <div className="grid grid-cols-16 gap-0.5 pt-0.5">
+                    {Array.from({ length: 16 }).map((_, idx) => {
+                      const isCurrent = activeBeatStep === idx;
+                      const isQuarter = idx % 4 === 0;
+                      return (
+                        <div
+                          key={idx}
+                          style={{
+                            backgroundColor: isCurrent
+                              ? activeTheme.accent
+                              : isQuarter
+                                ? 'rgba(255,255,255,0.24)'
+                                : 'rgba(255,255,255,0.08)'
+                          }}
+                          className="h-1.5 transition-colors duration-75"
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 4. Sliders: Warp (0-150%), Film Grain & Glow (0-100%), Tempo (85-155 BPM) */}
+                <div className="flex flex-col gap-2">
                   <div>
-                    <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/60 mb-1">
-                      <span>WARP</span>
+                    <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/60 mb-0.5">
+                      <span>WARP INTENSITY</span>
                       <span className="text-[#F4F4F0]">{warpIntensity}%</span>
                     </div>
                     <input
                       type="range"
                       min="0"
-                      max="100"
+                      max="150"
                       value={warpIntensity}
                       onChange={(e) => setWarpIntensity(Number(e.target.value))}
-                      className="w-full accent-[#DC2626] h-1 bg-white/15 cursor-pointer"
+                      style={{ accentColor: activeTheme.accent }}
+                      className="w-full h-1 bg-white/15 cursor-pointer"
                     />
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/60 mb-1">
-                      <span>TEMPO</span>
-                      <span className="text-[#F4F4F0]">{bpm} BPM</span>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/60 mb-0.5">
+                        <span>GRAIN / GLOW</span>
+                        <span className="text-[#F4F4F0]">{grainGlow}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={grainGlow}
+                        onChange={(e) => setGrainGlow(Number(e.target.value))}
+                        style={{ accentColor: activeTheme.accent }}
+                        className="w-full h-1 bg-white/15 cursor-pointer"
+                      />
                     </div>
-                    <input
-                      type="range"
-                      min="90"
-                      max="150"
-                      value={bpm}
-                      onChange={(e) => setBpm(Number(e.target.value))}
-                      className="w-full accent-[#DC2626] h-1 bg-white/15 cursor-pointer"
-                    />
+
+                    <div>
+                      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-[#F4F4F0]/60 mb-0.5">
+                        <span>TEMPO</span>
+                        <span className="text-[#F4F4F0]">{bpm} BPM</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="85"
+                        max="155"
+                        value={bpm}
+                        onChange={(e) => setBpm(Number(e.target.value))}
+                        style={{ accentColor: activeTheme.accent }}
+                        className="w-full h-1 bg-white/15 cursor-pointer"
+                      />
+                    </div>
                   </div>
                 </div>
 
-                {/* 4 Editorial Theme Swatches */}
+                {/* 5. Stage Format & 4 Color Themes */}
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[
+                    { id: '16:9', label: 'Wide (16:9)' },
+                    { id: '4:5', label: 'Poster (4:5)' }
+                  ].map((fmt) => (
+                    <button
+                      key={fmt.id}
+                      type="button"
+                      onClick={() => setAspectRatio(fmt.id)}
+                      className={`px-2 py-1 text-[10px] font-mono uppercase tracking-wider border transition-colors ${
+                        aspectRatio === fmt.id
+                          ? 'bg-[#F4F4F0] text-[#050505] border-[#F4F4F0] font-bold'
+                          : 'bg-[#050505] text-[#F4F4F0]/70 border-white/15 hover:border-white/40'
+                      }`}
+                    >
+                      {fmt.label}
+                    </button>
+                  ))}
+                </div>
+
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4F4F0]/55 mb-1.5">
+                  <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-[#F4F4F0]/55 mb-1">
                     <span>PALETTE</span>
                     <span className="text-[#F4F4F0]/85">{activeTheme.name}</span>
                   </div>
@@ -1936,9 +2751,10 @@ export default function App() {
                           type="button"
                           onClick={() => setThemeId(t.id)}
                           title={t.name}
+                          style={isSelected ? { borderColor: t.accent } : undefined}
                           className={`p-1 border flex items-center justify-center gap-0.5 transition-all ${
                             isSelected
-                              ? 'border-[#DC2626] bg-white/10 scale-[1.03]'
+                              ? 'bg-white/10 scale-[1.03]'
                               : 'border-white/15 bg-[#050505] hover:border-white/40'
                           }`}
                         >
@@ -1955,25 +2771,34 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Export Actions: Save PNG & Record 8s Loop (.webm) */}
+                {/* 6. Export Actions */}
                 <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-white/15">
                   <button
                     type="button"
                     onClick={handleSavePNG}
-                    className="px-2.5 py-2 bg-[#F4F4F0] hover:bg-white text-[#050505] font-mono font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                    className="px-2 py-2 bg-[#F4F4F0] hover:bg-white text-[#050505] font-mono font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    <span>Save PNG</span>
+                    <span>High-Res PNG</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleRecord8sLoop}
                     disabled={isRecording}
-                    className={`px-2 py-2 font-mono font-bold text-[10px] uppercase tracking-wider border flex items-center justify-center gap-1.5 transition-colors ${
+                    style={
                       isRecording
-                        ? 'bg-[#DC2626] text-[#F4F4F0] border-[#DC2626] cursor-wait'
-                        : 'bg-[#121212] hover:bg-[#DC2626] text-[#F4F4F0] border-white/20 hover:border-[#DC2626]'
+                        ? {
+                            backgroundColor: activeTheme.accent,
+                            color: activeTheme.accentContrast,
+                            borderColor: activeTheme.accent
+                          }
+                        : undefined
+                    }
+                    className={`px-2 py-2 font-mono font-bold text-[10px] uppercase tracking-wider border flex items-center justify-center gap-1 transition-colors ${
+                      isRecording
+                        ? 'cursor-wait'
+                        : 'bg-[#121212] hover:bg-white/10 text-[#F4F4F0] border-white/20'
                     }`}
                   >
                     <Video className="w-3.5 h-3.5" />
@@ -1981,10 +2806,9 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Subtle Interaction Hint */}
-                <div className="flex items-center justify-between text-[9px] font-mono text-[#F4F4F0]/45 pt-0.5">
+                <div className="flex items-center justify-between text-[9px] font-mono text-[#F4F4F0]/45">
                   <span className="flex items-center gap-1">
-                    <Sparkles className="w-2.5 h-2.5 text-[#DC2626]" />
+                    <Sparkles className="w-2.5 h-2.5" style={{ color: activeTheme.accent }} />
                     CLICK CANVAS FOR SHOCKWAVE
                   </span>
                   <span>60FPS</span>
@@ -2000,6 +2824,7 @@ export default function App() {
         isOpen={exportModalOpen}
         onClose={() => setExportModalOpen(false)}
         config={config}
+        activeTheme={activeTheme}
       />
     </div>
   );
